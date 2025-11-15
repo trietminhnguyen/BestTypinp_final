@@ -1,0 +1,417 @@
+﻿@model BestTyping.Models.DTO.LISTEXAMEDU
+@{
+    ViewBag.Title = "ExamListEdu";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<link href="~/Theme/Datatable/datatables.min.css" rel="stylesheet" />
+<link href="~/Theme/css/dashboardedu.css" rel="stylesheet" />
+<link href="~/Theme/css/checktesttpye.css" rel="stylesheet" />
+<header class="site-header-two">
+    @Html.Partial("_PartialNavTop")
+</header>
+<style>
+    .table tbody td {
+        padding: 5px 0;
+    }
+
+    .table thead th {
+        padding: 10px;
+    }
+
+    .span-hover:hover {
+        opacity: 0.8;
+        cursor: pointer;
+    }
+
+    .div-result::-webkit-scrollbar {
+        width: 8px; /* Độ rộng của thanh cuộn */
+    }
+
+    .div-result::-webkit-scrollbar-track {
+        background: #f1eded; /* Màu nền của track */
+    }
+
+    .div-result::-webkit-scrollbar-thumb {
+        background: #ccc; /* Màu của thanh cuộn */
+    }
+
+        .div-result::-webkit-scrollbar-thumb:hover {
+            background: #555; /* Màu của thanh cuộn khi hover */
+        }
+    .btn-print {
+        border: none;
+        background-color: #40b2b6;
+        border-radius:4px;
+        color:#fff;
+        padding:6px 8px;
+    }
+</style>
+<div class="wrapper">
+    @Html.Action("_PartialSideBarEdu", "Home")
+    <!-- Main Component -->
+    <div class="main">
+        <main class="content col-md-11 px-3 py-2">
+            <div class="dashboard_wrapper">
+                <div class="dashboard_wrapper-nav">
+                    <h3>Quản lý văn bản</h3>
+                    <ul class="list-group flex-row nav__tab">
+                        <li class="nav-item">
+                            <a href="@Url.Action("ListMyTestEdu","DashBoardEdu")" id="tests-taken-tab" class="button__tab-background " data-tab="browse-members">
+                                <i class="fa fa-file-text-o nav__tab-icon" aria-hidden="true"></i>
+                                <span>Bài kiểm tra</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("ExamListEdu","DashBoardEdu")" id="top-ranking-tab" class="button__tab-background show" data-tab="list-member">
+                                <i class="fa fa-list-alt nav__tab-icon" aria-hidden="true"></i>
+                                <span>Danh sách thi</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab__wrapper">
+                        <div class="tab__wrapper-content">
+                            <div class="d-flex flex-row">
+                                <div class="col-lg-5 flex-row d-flex align-items-center gap-2" style="margin:20px">
+                                    <span style="flex:none;font-weight:600">Chọn bài kiểm tra</span>
+                                    <select id="choose-test" class="form-select">
+                                        @if (Model.ListTest != null)
+                                        {
+                                            foreach (var item in Model.ListTest)
+                                            {
+                                                <option value="@item.ID" @(item.ID == Model.TestIDChoose ? "selected" : "")>@item.TitleTest</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-lg-4 flex-row d-flex align-items-center gap-2" style="margin:20px">
+                                    <span style="flex:none;font-weight:600">Chọn lớp</span>
+                                    <select id="choose-classroom" class="form-select">
+                                        @if (Model.ListClassByTest != null)
+                                        {
+                                            foreach (var item in Model.ListClassByTest)
+                                            {
+                                                <option value="@item.IdRoom" @(item.IdRoom == Model.RoomIdChoose ? "selected" : "")>@item.ClassName</option>
+                                            }
+                                        }
+
+                                    </select>
+                                </div>
+                                <div class="col-lg-3" style="margin:20px">
+                                    <button class="btn-print">Xuất Excel</button>
+                                </div>
+                            </div>
+
+
+                            <div class="table_wrapper">
+                                <table class="table table-responsive" id="examedu">
+                                    <thead style="background-color: #40b2b6">
+                                        <tr>
+                                            <th scope="col">Họ tên</th>
+                                            <th scope="col">Bài kiểm tra</th>
+                                            <th style="text-align:center" scope="col">Lớp</th>
+                                            <th style="text-align:center" scope="col">Số lần thực hiện</th>
+                                            <th scope="col">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.ListUserExam != null)
+                                        {
+                                            foreach (var item in Model.ListUserExam)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <img style="width: 30px; height: 30px; margin-right: 5px; margin-left: 10px;" src="@item.Avatar" />
+                                                            <div class="d-flex flex-column">
+                                                                <span style="color: #40b2b6; font-weight: 600">@item.UserName</span>
+                                                                <span>@item.Email</span>
+                                                            </div>
+                                                        </div>
+
+                                                    </td>
+                                                    <td>@item.TitleTest</td>
+                                                    <td style="text-align:center">@item.ClassName</td>
+                                                    <td style="text-align:center">@item.UserTestAttempts / @item.MaxTestAttempts</td>
+                                                    <td>
+                                                        <a class="operations-setting" data-name="@item.UserName" data-userid="@item.UserId"><i class="fa fa-eye operations-icon" aria-hidden="true"></i></a>
+                                                        <a class="operations-print" data-name="@item.UserName" data-userid="@item.UserId" data-countresult="@item.UserTestAttempts"><i class="fa fa-print operations-icon" aria-hidden="true"></i></a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div id="modalshowresult" class="modal">
+    <div class="modal-content" style="width:40%;margin:100px auto;">
+        <div class="modal-header_title">
+            <p id="title-class">Kết quả bài thi</p>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form class="form-control form-custom">
+                <label id="name-user"></label>
+                <div class="div-result" style="max-height:375px;overflow-y:auto;">
+                    <div class="d-flex flex-column mb-2">
+                        @*<span class="span-hover" data-id="8" style="padding: 5px 10px; border-radius: 5px; background-color: #a7adb9; color: white; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">Bài làm lần 1 <i id="icon-8" class="fa fa-chevron-right" aria-hidden="true"></i></span>
+                            <div class="box-result mt-2" id="result-8" style="display:none">
+                                <div class="box-result__header">
+                                    <span>KẾT QUẢ</span>
+                                    <strong id="wpm"></strong>
+                                </div>
+                                <div class="box-result__content">
+                                    <div class="box-result__wrapper">
+                                        <div class="box-result__wrapper-content">
+                                            <span>Tổ hợp phím</span>
+                                            <span id="keystroke"></span>
+                                        </div>
+                                        <div class="box-result__wrapper-content">
+                                            <span>Độ chính xác</span>
+                                            <span id="accuracy"></span>
+                                        </div>
+                                        <div class="box-result__wrapper-content">
+                                            <span>Số từ đúng</span>
+                                            <span id="correctword"></span>
+                                        </div>
+                                        <div class="box-result__wrapper-content">
+                                            <span>Số từ sai</span>
+                                            <span id="wrongword"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>*@
+                    </div>
+
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer_custom">
+            <button id="cancel" type="button">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/Theme/Datatable/vfs_fonts.js"></script>
+<script src="~/Theme/Datatable/pdfmake.min.js"></script>
+<script src="~/Theme/Datatable/datatables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+    $('#examedu').DataTable();
+
+    $('#choose-test').change(function () {
+        var selectedTestId = $(this).val();
+        $.ajax({
+            type: 'post',
+            url: '/DashBoardEdu/GetListClassByTest',
+            data: {
+                data: selectedTestId
+            },
+            success: function (res) {
+                if (res.code == 200) {
+                    $('#choose-classroom').empty();
+                    $.each(res.list, function (i, item) {
+                        $('#choose-classroom').append($('<option>', {
+                            value: item.IdRoom,
+                            text: item.ClassName
+                        }));
+                    });
+                    var selectedClassroomId = $("#choose-classroom").val();
+                    window.location.href = `/DashBoardEdu/ExamListEdu?key=${selectedTestId}&data=${selectedClassroomId}`;
+                } else {
+                    console.log("Error");
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error: " + status + ": " + error);
+            }
+        });
+    });
+
+    $(document).on('change', '#choose-classroom', function () {
+        var selectedClassroomId = $(this).val();
+        var selectedTestId = $("#choose-test").val();
+
+        $.ajax({
+            type: 'post',
+            url: `/DashBoardEdu/ExamListEdu?key=${selectedTestId}&data=${selectedClassroomId}`,
+            success: function (res) {
+                window.location.href = `/DashBoardEdu/ExamListEdu?key=${selectedTestId}&data=${selectedClassroomId}`;
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error: " + status + ": " + error);
+            }
+        });
+    });
+
+
+    var $modal = $("#modalshowresult");
+    var $modalContent = $modal.find('.modal-content');
+
+    $(".operations-setting").click(function () {
+        let data = $(this).data("name");
+        let userid = $(this).data("userid");
+        var selectedTestId = $("#choose-test").val();
+        var selectedClassroomId = $("#choose-classroom").val();
+        $("body").addClass("modal-open");
+        $modal.show();
+        $modalContent.css('animation', 'zoomIn 0.6s');
+        $("#name-user").html(`Danh sách bài làm của <strong>"${data}"</strong>`);
+
+        $.ajax({
+            type: "post",
+            url: "/DashBoardEdu/GetResultByUser",
+            data: {
+                keyuser: userid,
+                testid: selectedTestId,
+                roomid: selectedClassroomId
+            },
+            success: function (res) {
+                if (res.code == 200) {
+                    $('.div-result').empty();
+                    let counter = 1;
+                    res.list.forEach(function (result) {
+                        $('.div-result').append(`
+                        <div class="d-flex flex-column mb-2">
+                            <span class="span-hover" data-id="${result.ResultId}" style="padding: 5px 10px; border-radius: 5px; background-color: #a7adb9; color: white; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">Bài làm lần ${counter} <i id="icon-${result.ResultId}" class="fa fa-chevron-right" aria-hidden="true"></i></span>
+                            <div class="box-result mt-2" id="result-${result.ResultId}" style="display:none">
+                            <div class="box-result__header">
+                                <span>KẾT QUẢ</span>
+                                <strong id="wpm">${result.WPM} WPM</strong>
+                            </div>
+                            <div class="box-result__content">
+                                <div class="box-result__wrapper">
+                                    <div class="box-result__wrapper-content">
+                                        <span>Tổ hợp phím</span>
+                                        <span id="keystroke">( <span style="color: green;">${result.CorrectCharacter}</span> | <span style="color: red;">${result.WrongCharacter}</span> )   ${result.KeyStrokes}</span>
+                                    </div>
+                                    <div class="box-result__wrapper-content">
+                                        <span>Độ chính xác</span>
+                                        <span id="accuracy">${parseFloat(result.Accuracy).toFixed(2)} %</span>
+                                    </div>
+                                    <div class="box-result__wrapper-content">
+                                        <span>Số từ đúng</span>
+                                        <span id="correctword">${result.CorrectWords}</span>
+                                    </div>
+                                    <div class="box-result__wrapper-content">
+                                        <span>Số từ sai</span>
+                                        <span id="wrongword">${result.Mistakes}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`); // Adjust this to match your result structure
+                        counter++;
+                    });
+                }
+            }
+        })
+    })
+
+    $(".close, #cancel").click(function () {
+        $("body").removeClass("modal-open");
+        $modalContent.css('animation', 'zoomOut 0.6s');
+        setTimeout(function () {
+            $modal.hide();
+        }, 500);
+    });
+
+    $(document).on("click", ".span-hover", function () {
+        let id = $(this).data("id");
+        var changeicon = "#icon-" + id;
+        var showresult = "#result-" + id;
+        $(changeicon).toggleClass("fa-chevron-down fa-chevron-right");
+        $(showresult).toggle();
+    })
+    $(".btn-print").click(function () {
+        const nameroom = $('#choose-classroom option:selected').text();
+        const nametest = $('#choose-test option:selected').text();
+        var selectedTestId = $("#choose-test").val();
+        var selectedClassroomId = $("#choose-classroom").val();
+        $.ajax({
+            type: "post",
+            url: "/DashBoardEdu/ExportResult",
+            data: {
+                testid: selectedTestId,
+                roomid: selectedClassroomId
+            },
+            success: function (res) {
+                if (res.code == 200) {
+                    // Process the data to generate the Excel file
+                    var data = res.listexcel.map(function (item) {
+                        return {
+                            "Tên người dùng": item.UserName,
+                            "Email": item.Email,
+                            "Lớp học": item.ClassName,
+                            "Bài kiểm tra": item.TitleTest,
+                            "Số từ đúng mỗi phút (WPM)": item.WPM,
+                            "Số từ đúng": item.CorrectWords,
+                            "Số từ sai": item.WrongWords,
+                            "Tổ hợp phím": item.KeyStrokes,
+                            "Ký tự sai": item.WrongCharacters,
+                            "Ký tự đúng": item.CorrectCharacters
+                        };
+                    });
+                    var wb = XLSX.utils.book_new();
+                    var ws = XLSX.utils.json_to_sheet(data);
+                    XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+                    XLSX.writeFile(wb, `Kết quả bài thi ${nametest}- Lớp ${nameroom}.xlsx`);
+                }
+            }
+        })
+    });
+
+
+    $(".operations-print").click(function () {
+        let name = $(this).data("name");
+        let userid = $(this).data("userid");
+        let countresultbyuser = $(this).data("countresult");
+        var selectedTestId = $("#choose-test").val();
+        var selectedClassroomId = $("#choose-classroom").val();
+        if (countresultbyuser == 0) {
+            return;
+        }
+        $.ajax({
+            type: "post",
+            url: "/DashBoardEdu/GetResultByUser",
+            data: {
+                keyuser: userid,
+                testid: selectedTestId,
+                roomid: selectedClassroomId
+            },
+            success: function (res) {
+                if (res.code == 200) {
+                    var currentTimestamp = new Date().getTime();
+                    // Process the data to generate the Excel file
+                    var data = res.listexcel.map(function (item) {
+                        return {
+                            "Tên người dùng": item.UserName,
+                            "Email": item.Email,
+                            "Lớp học": item.ClassName,
+                            "Bài kiểm tra": item.TitleTest,
+                            "Số từ đúng mỗi phút (WPM)": item.WPM,
+                            "Số từ đúng": item.CorrectWords,
+                            "Số từ sai": item.WrongWords,
+                            "Tổ hợp phím": item.KeyStrokes,
+                            "Ký tự sai": item.WrongCharacters,
+                            "Ký tự đúng": item.CorrectCharacters
+                        };
+                    });
+                    var wb = XLSX.utils.book_new();
+                    var ws = XLSX.utils.json_to_sheet(data);
+                    XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+                    XLSX.writeFile(wb, `Kết quả thi của ${name}-${currentTimestamp}.xlsx`);
+                }
+            }
+        })
+    })
+</script>

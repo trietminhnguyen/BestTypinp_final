@@ -1,0 +1,711 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>BestTyping</title>
+
+    <!-- CSS FILES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <script src='https://www.google.com/recaptcha/api.js'></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link href="~/Theme/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="~/Theme/css/bootstrap-icons.css" rel="stylesheet">
+    <link rel="icon" href="~/Theme/images/icon_main2.png" type="image/png">
+    <link href="~/Theme/css/style.css" rel="stylesheet" />
+    <script src="~/Theme/js/jquery.min.js"></script>
+    <script src="~/Theme/js/bootstrap.bundle.min.js"></script>
+    <style>
+        @@media (min-width: 992px) {
+            .navbar-nav {
+                margin-left: 1.5rem !important;
+            }
+        }
+        .content_number {
+            flex-wrap: wrap;
+            display: flex;
+            background-color: #5ac5c9;
+            color: #fff;
+        }
+
+        .menu_number_item_img {
+            margin-right: 12px;
+        }
+
+        .menu_number_item {
+            position: relative;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            width: 50%;
+            padding: 27px 12px;
+        }
+
+        .item_title_number {
+            font-size: 24px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .item_content_number {
+            font-size: 16px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .content-why {
+            margin: 72px 0 10px 0;
+        }
+
+        .content-why__title, .content-question__title {
+            font-size: 36px;
+            margin-bottom: 54px;
+            padding-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            position: relative;
+        }
+
+            .content-why__title::after, .content-question__title::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100px;
+                height: 3px;
+                background-color: #3fbbc0;
+            }
+        .hero__title {
+            margin-bottom: 74px;
+            padding-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            position: relative;
+        }
+        .hero__title::after{
+             content: "";
+             position: absolute;
+             bottom: 0;
+             left: 50%;
+             transform: translateX(-50%);
+             width: 100px;
+             height: 3px;
+             background-color: #00979d;
+        }
+        .wrapper-gird {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .menu_gird_item {
+            margin-top: 40px;
+            padding: 0px 50px;
+        }
+
+        .menu_gird_item-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .menu_gird_item-text {
+            color: #333;
+            line-height: 1.47;
+            font-size: 15px;
+        }
+
+        .section-question {
+            margin: 0 0 50px;
+        }
+
+            .section-question .container {
+                max-width: 924px;
+            }
+
+        .question-list-item {
+            transition: .3s;
+            margin-bottom: 15px;
+            border: 2px solid #3fbbc0;
+            border-radius: 3px;
+            background: #fff;
+        }
+
+        .question-list-item_btn {
+            position: relative;
+            display: flex;
+            border: none;
+            width: 100%;
+            padding: 12px 40px 15px 15px;
+            background: 0 0;
+            text-align: left;
+        }
+
+        .question-list-content {
+            border-top: 2px solid #f1f1f1;
+            padding: 11px 14px 26px;
+            display: none;
+        }
+
+            .question-list-content p {
+                font-size: 15px;
+                color: #000;
+            }
+
+            .question-list-content ul li {
+                margin-bottom: 8px;
+                padding-left: 24px;
+                line-height: 1.47;
+                font-size: 15px;
+                color: #000;
+            }
+
+            .chat-box {
+    height: 500px;
+    width: 365px;
+    position: fixed;
+    margin: 0 auto;
+    overflow: hidden;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    z-index: 15;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.24);
+    right: 0;
+    bottom: 20px;
+    background: #fff;
+    border-radius: 15px;
+    visibility: hidden;
+    font-size:14.5px;
+}
+
+.chat-box-header {
+    height: 60px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    display: flex;
+    font-size: 14px;
+    box-shadow: 0 1px 10px rgba(0, 0, 0, 0.025);
+    align-items:center;
+}
+
+        .chat-box-header h3 {
+            font-weight: bold;
+            font-size: 20px;
+            margin-left: 20px;
+            margin-bottom: 0;
+            color: #3b4347;
+        }
+        .chat-box-header span {
+            margin-left: 20px;
+            color: #737373;
+        }
+
+        .chat-box-header p {
+            float: right;
+            position: absolute;
+            top: -10px;
+            right: 5px;
+            cursor: pointer;
+            height: 50px;
+            width: 50px;
+            text-align: center;
+            line-height: 3.25;
+            margin: 0;
+        }
+
+        .chat-box-body {
+            height: 77%;
+            background: #ebecf0;
+            overflow-y: scroll;
+            padding: 12px;
+        }
+
+        .chat-box-body-send {
+            width: 250px;
+            float: right;
+            background: #e5f1ff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+            .chat-box-body-send p {
+                margin: 0;
+                color: #081b3a;
+                font-size: 14px;
+                margin-bottom: 0.25rem;
+            }
+
+.chat-box-body-send span {
+    float: right;
+    color: #777;
+    font-size: 10px;
+}
+
+        .chat-box-body-receive {
+            width: 250px;
+            float: left;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            margin-bottom: 14px;
+        }
+
+        .chat-box-body-receive p {
+            margin: 0;
+            color: #444;
+            font-size: 14px;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 0 rgba(0,0,0,0.3);
+        }
+
+.chat-box-body-receive span {
+    float: right;
+    color: #777;
+    font-size: 10px;
+}
+
+.chat-box-body::-webkit-scrollbar {
+    width: 5px;
+    opacity: 0;
+}
+
+.chat-box-footer {
+    position: relative;
+    display: flex;
+    align-items:center;
+}
+
+.chat-box-footer button {
+    border: none;
+    padding: 16px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
+
+.chat-box-footer button:focus {
+    outline: none;
+}
+
+        .chat-box-footer textarea {
+            padding: 8px 16px;
+            border: none;
+            -webkit-appearance: none;
+            border-radius: 50px;
+            background: whitesmoke;
+            margin: 10px;
+            color: #444;
+            flex: 1;
+            font-size: 15px;
+            resize: none;
+            height: 40px !important;
+            overflow-y: scroll;
+        }
+
+        .chat-box-footer textarea::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-box-footer textarea::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        .chat-box-footer textarea::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-box-footer textarea:focus {
+            outline: none;
+        }
+        .chat-box-footer span {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            margin-right: 12px;
+        }
+        .chat-box-footer span:hover {
+        opacity:.8;
+        }
+            .chat-box-footer span i{
+                font-size:18px;
+            }
+
+
+            .chat-button {
+                padding: 25px 16px;
+                background: #1F70F5;
+                width: 120px;
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                margin: 15px;
+                border-top-left-radius: 25px;
+                border-top-right-radius: 25px;
+                border-bottom-left-radius: 25px;
+                box-shadow: 0 2px 15px rgba(44, 80, 239, 0.21);
+                cursor: pointer;
+                z-index:10
+            }
+
+.chat-button span::before {
+    content: '';
+    height: 15px;
+    width: 15px;
+    background: #47cf73;
+    position: absolute;
+    transform: translate(0, -7px);
+    border-radius: 15px;
+    left:12px;
+}
+
+                .chat-button span::after {
+                    content: "Chat bot AI";
+                    font-size: 14px;
+                    color: white;
+                    position: absolute;
+                    left: 34px;
+                    top: 15px;
+                }
+
+.close-button:hover {
+    background-color: darkgray;
+}
+
+.show-modal {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1.0);
+    transition: visibility 0s linear 0s, opacity 0.25s 0s, transform 0.25s;
+    z-index: 30;
+}
+
+@@media screen and (max-width: 450px) {
+    .chat-box {
+        min-width: 100% !important;
+    }
+}
+
+        .chat-link {
+            text-decoration: none;
+            font-size: .875em !important;
+            color: #d63384;
+            word-wrap: break-word;
+        }
+
+            .chat-link:hover {
+                text-decoration: underline;
+            }
+
+        .chat-box ul{
+            margin-bottom:0;
+            margin-left:-10px;
+        }
+        .chat-box li{
+            font-size:14.5px;
+        }
+        .chat-box strong{
+            font-weight:bold;
+            color:#333;
+        }
+        .chat-box code {
+            font-size: 14.5px;
+            font-weight:bold;
+        }
+    </style>
+
+</head>
+<body id="top">
+    <main>
+        @RenderBody()
+        <div class="loading" style="display:none">Loading&#8230;</div>
+    </main>
+    @if (ViewBag.HideFooter != true)
+    {
+        @Html.Partial("_PartialFooter")
+    }
+    <div class="chat-box">
+        <div class="chat-box-header">
+            <div style="display:flex;flex-direction:column">
+                <h3>BestTyping</h3>
+                <span><img style="width:22px" src="~/Theme/images/ai-icon.png"/> Chat bot AI hỗ trợ tư vấn</span>
+            </div>
+            <p>
+                <i class="fa fa-times"></i>
+            </p>
+        </div>
+        <div class="chat-box-body">
+       
+        </div>
+        <div class="chat-box-footer">
+            <textarea id="chat-input-field" placeholder="Nhập nội dung..."></textarea>
+            <span id="sendMessageBtn">
+                <i class="send fa fa-paper-plane-o" aria-hidden="true"></i>
+            </span>
+        </div>
+    </div>
+
+
+    <div class="chat-button">
+        <span></span>
+    </div>
+
+
+    <script src="~/Theme/js/jquery.sticky.js"></script>
+
+    <script src="~/Theme/js/custom.js"></script>
+    <script src="~/Theme/js/main.js"></script>
+    <script src="~/Theme/js/login-social.js" defer type="module"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.3.min.js"></script>
+    <!--Reference the autogenerated SignalR hub script. -->
+    <script src="~/signalr/hubs"></script>
+    <!-- JAVASCRIPT FILES -->
+    @RenderSection("scripts", required: false)
+<script>
+        var hub = $.connection.requestJoinHub;
+        hub.client.updateOnlineCount = function (count) {
+            console.log(count)
+        };
+        $.connection.hub.start().done(function () {
+            console.log("Connected to SignalR Hub");
+        });
+
+        $('.chat-button').on('click', function () {
+            $('.chat-button').css({ "display": "none" });
+
+            $('.chat-box').css({ "visibility": "visible" });
+        });
+
+        $('.chat-box .chat-box-header p').on('click', function () {
+            $('.chat-button').css({ "display": "block" });
+            $('.chat-box').css({ "visibility": "hidden" });
+        })
+
+        $(".modal-close-button").on("click", function () {
+            $(".modal").toggleClass("show-modal");
+        })
+
+        function scrollToBottom() {
+            const chatMessages = $('.chat-box-body');
+            chatMessages.scrollTop(chatMessages[0].scrollHeight);
+    }
+    function formatBotMessageWithLinks(text) {
+        const routeLabels = {
+            "/Home/TypingPractice": "Luyện cơ bản",
+            "/Home/GameTyping": "Vào game",
+            "/Home/Game2Typing": "Luyện ký tự sai",
+            "/Home/Game3Typing": "Mưa ký tự",
+            "/Home/Game4Typing": "Luyện tốc độ",
+            "/typing-test": "Test tốc độ (200 từ)",
+            "/typing-test-hard": "Test tốc độ nâng cao (1000 từ)",
+            "/typing-custom": "Tạo đề riêng",
+            "/competitions": "Tham gia thi",
+            "/text-practice": "Luyện văn bản"
+        };
+
+        // escape để tránh XSS
+        function escapeHtml(s) {
+            return s
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        // 1) escape toàn bộ text
+        let t = escapeHtml(text || "");
+
+        // 2) convert routes (dạng /route hoặc (/route)) -> <a>
+        t = t.replace(/\(?\/[A-Za-z0-9\/_-]+(?:\?[A-Za-z0-9=&]+)?\)?/g, function (match) {
+            const route = match.replace(/[()]/g, "");
+            const baseRoute = route.split("?")[0]; // chỉ path để map label
+            const label = routeLabels[baseRoute] || "Luyện tập ngay";
+            return `<a href="${route}" class="chat-link">${label}</a>`;
+        });
+
+        // 3) code spans `...`
+        t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+        // 4) bold **...**
+        t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+        // 5) italic *...* (lưu ý: đã xử lý bold trước)
+        t = t.replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+        // 6) xử lý list: gom các dòng bắt đầu bằng '- ' hoặc '* ' thành <ul><li>...</li></ul>
+        const lines = t.split(/\r?\n/);
+        const out = [];
+        let inList = false;
+
+        for (let i = 0; i < lines.length; i++) {
+            const raw = lines[i];
+            const trimmed = raw.trim();
+
+            if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
+                if (!inList) {
+                    out.push("<ul>");
+                    inList = true;
+                }
+                out.push("<li>" + trimmed.slice(2).trim() + "</li>");
+            } else {
+                if (inList) {
+                    out.push("</ul>");
+                    inList = false;
+                }
+                // giữ nguyên dòng (đã escape & đã convert markdown)
+                out.push(raw);
+            }
+        }
+        if (inList) out.push("</ul>");
+
+        // 7) ghép kết quả, tránh <br> thừa
+        let result = "";
+        for (let i = 0; i < out.length; i++) {
+            const cur = out[i];
+            const prev = out[i - 1];
+
+            if (cur === "" || cur === "<br>") continue; // bỏ dòng trống
+
+            // nếu cả prev và cur đều không phải list => chèn <br>
+            if (
+                i > 0 &&
+                !prev.startsWith("<ul>") &&
+                !prev.startsWith("<li>") &&
+                !prev.startsWith("</ul>") &&
+                !cur.startsWith("<ul>") &&
+                !cur.startsWith("<li>") &&
+                !cur.startsWith("</ul>")
+            ) {
+                result += "<br>";
+            }
+
+            result += cur;
+        }
+        return result;
+    }
+
+        function loadChatHistory() {
+            let chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
+
+            localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+
+            const chatMessages = $('.chat-box-body');
+            chatMessages.empty();
+
+            chatHistory.forEach(function (message) {
+                const messageDiv = $('<div></div>').addClass(message.fromUser ? 'chat-box-body-send' : 'chat-box-body-receive');
+                messageDiv.html(message.fromUser ? message.text : formatBotMessageWithLinks(message.text));
+                chatMessages.append(messageDiv);
+            });
+            scrollToBottom();
+        }
+
+        function sendMessage() {
+			const messageText = $('#chat-input-field').val().trim();
+
+			if (messageText) {
+				const message = {
+					text: messageText,
+					fromUser: true,
+				};
+				let chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
+
+				chatHistory.push(message);
+
+				localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+
+                loadChatHistory();
+                $('#chat-input-field').val('');
+
+                // 2️⃣ Lấy dữ liệu charErrors và textErrors trong localStorage
+                const charErrors = JSON.parse(localStorage.getItem('charErrors')) || [];
+                const textErrors = JSON.parse(localStorage.getItem('textErrors')) || [];
+
+				$.ajax({
+					url: '@Url.Action("GenerateAnswer", "Home")',
+					method: 'POST',
+					contentType: 'application/json',
+                    data: JSON.stringify({
+                        question: messageText,
+                        chars: charErrors,   
+                        texts: textErrors    
+                    }),
+					success: function (response) {
+						const botMessage = {
+							text: response,
+							fromUser: false,
+						};
+
+						chatHistory.push(botMessage);
+						localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+
+						loadChatHistory();
+					},
+					error: function (error) {
+						console.log('Error: ', error);
+					}
+				});
+			}
+        }
+    $('#sendMessageBtn').click(function () {
+        sendMessage();
+    });
+
+    $('#chat-input-field').keypress(function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault(); 
+            $('#sendMessageBtn').click(); 
+        }
+    });
+    loadChatHistory();
+
+    function resetErrors() {
+        localStorage.removeItem("charErrors");
+        localStorage.removeItem("textErrors");
+        localStorage.removeItem("chatHistory");
+        localStorage.setItem("lastResetDate", new Date().toDateString());
+    }
+
+    function checkDailyReset() {
+        const today = new Date().toDateString();
+        const lastResetDate = localStorage.getItem("lastResetDate");
+
+        if (lastResetDate !== today) {
+            resetErrors();
+        }
+    }
+
+    // Gọi ngay khi load trang
+    checkDailyReset();
+</script>
+</body>
+</html>

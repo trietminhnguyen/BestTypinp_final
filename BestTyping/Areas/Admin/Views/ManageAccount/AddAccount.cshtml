@@ -1,0 +1,182 @@
+﻿@{
+    ViewBag.Title = "Thêm tài khoản";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container">
+    <div class="page-inner">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Thêm tài khoản</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-5">
+
+                                <div class="form-group">
+                                    <label for="fullname">Họ tên</label>
+                                    <input type="text" class="form-control" id="fullname" placeholder="Nhập họ tên">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Nhập email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="username">Tên tài khoản</label>
+                                    <input type="text" class="form-control" id="username" placeholder="Tên tài khoản">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password">Mật khẩu</label>
+                                    <input type="password" class="form-control" id="password" placeholder="Mật khẩu">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="introduce">Giới thiệu</label>
+                                    <textarea class="form-control" id="introduce" rows="3"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6 col-lg-5">
+                                <div class="form-group">
+                                    <label for="avatar">Ảnh đại diện</label>
+                                    <input type="file" class="form-control-file" id="avatar" accept="image/*">
+                                </div>
+                                <div class="form-group">
+                                    <img id="preview" style="min-height:200px;min-width:300px;border-radius:4px;border:1px dashed #ccc" src="" alt="ảnh đại diện">
+                                </div>
+                                <div class="form-group">
+                                    <label for="typeaccount">Loại tài khoản</label>
+                                    <select class="form-select" id="typeaccount">
+                                        <option value="1">Người dùng</option>
+                                        <option value="2">Admin</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button id="btn-save" class="btn btn-success">Đồng ý</button>
+                                    <a href="@Url.Action("Index","ManageAccount")" class="btn btn-danger">Hủy</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script defer type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getStorage, ref as sRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+    const firebaseConfig = {
+        apiKey: "AIzaSyA4NUDSuzDBU44h2KIxBLu4Mxgk1Zu3se0",
+        authDomain: "login-besttyping.firebaseapp.com",
+        projectId: "login-besttyping",
+        storageBucket: "login-besttyping.appspot.com",
+        messagingSenderId: "958669352120",
+        appId: "1:958669352120:web:6d148aa63f3a5317a1d84d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const storage = getStorage();
+
+    // Hiển thị preview ảnh
+    $("#avatar").on("change", function (e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                $("#preview").attr("src", ev.target.result);
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+    $("#btn-save").click(function () {
+        saveAccount();
+    })
+
+    function saveAccount() {
+        const fullname = $("#fullname").val().trim();
+        const email = $("#email").val().trim();
+        const username = $("#username").val().trim();
+        const password = $("#password").val().trim();
+        const introduce = $("#introduce").val().trim();
+        const typeaccount = $("#typeaccount").val();
+
+        if (fullname === "" || email === "" || username === "" || password === "") {
+            Swal.fire({
+                icon: 'error',
+                title: "Thông báo",
+                html: `<strong>Vui lòng nhập đầy đủ thông tin</strong>`,
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+
+        let formData = new FormData();
+        formData.append("Fullname", fullname);
+        formData.append("Email", email);
+        formData.append("Username", username);
+        formData.append("Password", password);
+        formData.append("Introduce", introduce);
+        formData.append("TypeAccount", typeaccount);
+
+
+        const file = $("#avatar")[0].files[0];
+
+        if (!file) {
+            Swal.fire({
+                icon: 'error',
+                title: "Thông báo",
+                html: `<strong>Vui lòng chọn file ảnh!</strong>`,
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
+        const storageRef = sRef(storage, "Avatars/" + file.name);
+        const uploadTask = uploadBytesResumable(storageRef, file);
+        uploadTask.on('state_changed',
+            (snapshot) => {
+            },
+            (error) => {
+            },
+            () => {
+                getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
+                    formData.append("Avatar", downloadURL);
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("CreateAccount", "ManageAccount")',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function (response) {
+                            if (response.code == 200) {
+                                window.location.href = "@Url.Action("Index", "ManageAccount")";
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: "Lỗi",
+                                    text: response.msg || "Không thể tạo tài khoản"
+                                });
+                            }
+                        },
+                        error: function (err) {
+                            console.log(err);
+                            Swal.fire({
+                                icon: 'error',
+                                title: "Lỗi server",
+                                text: "Vui lòng thử lại sau"
+                            });
+                        }
+                    });
+
+                });
+            }
+        );
+
+    }
+</script>

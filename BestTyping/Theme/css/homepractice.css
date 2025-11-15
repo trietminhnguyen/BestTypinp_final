@@ -1,0 +1,316 @@
+﻿body {
+    background-color: #e8f7f8
+}
+.wrapper {
+    min-height: 777px;
+    padding-top: 40px;
+    font-family: Montserrat;
+}
+
+.summary {
+    font-size: 15px;
+    color: #555;
+    background: rgba(255, 255, 255, .3);
+    padding: 3px 10px 3px 15px;
+    border-radius: 6px;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    margin-left: -10px;
+}
+.summary_spread {
+    width: 2px;
+    background: rgba(1,1,1,.2);
+    margin: 0 10px;
+    height: 16px
+}
+.summary_value{
+    font-weight:bold;
+    margin-right:3px;
+}
+.heading {
+    color: #555;
+    margin-top:20px;
+    font-size:28px;
+}
+.leson_wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+.lesson_item{
+    padding:10px
+}
+    .lesson_item .content {
+        cursor: pointer;
+        width: 160px;
+        height: 160px;
+        padding: 10px;
+        box-shadow: 0 1px 4px 0 rgba(0, 0, 0, .37);
+        transition: box-shadow .28s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 3px;
+        background-color: rgba(255, 255, 255, .7);
+        position: relative;
+    }
+        .lesson_item .content:hover {
+            box-shadow: 0 2px 2px 0 rgba(0, 0, 0, .2), 0 6px 10px 0 rgba(0, 0, 0, .3);
+        }
+    .lesson_item .content.active{
+        background:#fff;
+    }
+.boxicon {
+    position: relative;
+    margin-left: 10px;
+}
+.ls_num {
+    color: rgba(100, 100, 100, .8);
+    text-shadow: 2px 3px 6px #fff, 0 0 0 #000, 2px 3px 6px #fff;
+    font-weight: 700;
+    font-size: 2.2em;
+    line-height: 18px;
+    margin-top: 2px;
+    letter-spacing: 1px;
+    padding:4px;
+}
+.ls_name {
+    color:#555;
+    position:absolute;
+    border-top: 1px solid #b5b5b5;
+    width: 160px;
+    margin-left: -10px;
+    padding: 3px 8px 0 8px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-align: center;
+    font-size: 13px;
+    bottom:2px;
+}
+.complete_check{
+    background-image: url(/Theme/images/green-check.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 38px;
+    height: 38px;
+    position: absolute;
+    left: 40px;
+    bottom: 8px;
+    display:none;
+}
+    .complete_check.active{
+        display:block;
+    }
+
+
+
+    /*icon*/
+    .e-qwerty {
+        width: 100px;
+        height: 100px;
+        background: url("/Theme/images/svgsprite-cmn.svg") no-repeat;
+    }
+
+.qwerty-C-A {
+    background-position: 0 0;
+}
+
+.qwerty-C-A-accent {
+    background-position: 13.556% 0;
+}
+
+.qwerty-C-AA-accent {
+    background-position: 13.556% 17.882%;
+}
+
+.qwerty-C-AE-accent {
+    background-position: 27.556% 0.882%;
+}
+
+.qwerty-C-AN {
+    background-position: 42.111% 0;
+}
+
+.qwerty-C-AN-accent {
+    background-position: 56.111% 0.882%;
+}
+
+.qwerty-C-AO-accent {
+    background-position: -1% 33.765%;
+}
+
+.qwerty-C-AP {
+    background-position: 27.556% 16.765%;
+}
+
+.qwerty-C-BN {
+    background-position: 42.41% 16.765%;
+}
+
+.qwerty-C-BP {
+    background-position: 55.667% 0;
+}
+
+.qwerty-C-C {
+    background-position: 56.667% 16.882%;
+}
+
+.qwerty-C-Csmi {
+    background-position: 71.067% 16.765%;
+}
+
+.qwerty-C-DK {
+    background-position: 0 49.647%;
+}
+
+.qwerty-C-EI {
+    background-position: 85.556% 17.647%;
+}
+
+.qwerty-C-FJ {
+    background-position: 99.111% 17.647%;
+}
+
+.qwerty-C-GH {
+    background-position: 84.667% 31.647%;
+}
+
+.qwerty-C-IO-accent {
+    background-position: 70.222% 0;
+}
+
+.qwerty-C-QC {
+    background-position: 84.222% 1.882%;
+}
+
+.qwerty-C-QM {
+    background-position: 13.222% 33.765%;
+}
+
+.qwerty-C-QP {
+    background-position: 27.222% 32.647%;
+}
+
+.qwerty-C-RU {
+    background-position: 0 66.529%;
+}
+
+.qwerty-C-SL {
+    background-position: 41.556% 33.529%;
+}
+
+.qwerty-C-TY {
+    background-position: 56.111% 32.529%;
+}
+
+.qwerty-C-TZ {
+    background-position: 70.667% 32.529%;
+}
+
+.qwerty-C-UU-accent {
+    background-position: 71.222% 49.529%;
+}
+
+.qwerty-C-Uu-accent2 {
+    background-position: 99.08% 0;
+}
+
+.qwerty-C-V {
+    background-position: 41.778% 49.882%;
+}
+
+.qwerty-C-VM {
+    background-position: 26.778% 49.765%;
+}
+
+.qwerty-C-WN {
+    background-position: 55.778% 50.765%;
+}
+
+.qwerty-C-WO {
+    background-position: -0.222% 16.529%;
+}
+
+.qwerty-C-X {
+    background-position: 12.778% 49.765%;
+}
+
+.qwerty-C-XB {
+    background-position: -0.222% 66.765%;
+}
+
+.qwerty-C-Xcln {
+    background-position: 27.778% 66.765%;
+}
+
+.qwerty-C-Xcln_2 {
+    background-position: 41.778% 66.765%;
+}
+
+.qwerty-C-Y-und {
+    background-position: 56.778% 66.765%;
+}
+
+.qwerty-C-Z {
+    background-position: 70.778% 66.765%;
+}
+
+.qwerty-C-ZM {
+    background-position: 85.078% 66.765%;
+}
+
+.qwerty-C-ZN {
+    background-position: 85.078% 84.765%;
+}
+
+.qwerty-C-ZO {
+    background-position: 71.078% 84.765%;
+}
+
+.qwerty-R-a {
+    background-position: 56.078% 84.765%;
+}
+
+.qwerty-R-a-accent {
+    background-position: 42.078% 84.765%;
+}
+
+.qwerty-R-aa-accent {
+    background-position: 28.078% 84.765%;
+}
+
+.qwerty-R-an {
+    background-position: 14.078% 84.765%;
+}
+
+.qwerty-R-an-accent {
+    background-position: 0.078% 84.765%;
+}
+
+.qwerty-R-ao-accent {
+    background-position: -0.922% 100.765%;
+}
+
+.qwerty-R-ay {
+    background-position: 13.278% 100.765%;
+}
+
+.qwerty-R-bn {
+    background-position: 27.278% 100.765%;
+}
+
+.qwerty-R-bp {
+    background-position: 41.278% 100.765%;
+}
+
+.qwerty-R-c {
+    background-position: 56.778% 100.765%;
+}
+
+.qwerty-R-caps {
+    background-position: 70.978% 100.765%;
+}
+
+.qwerty-R-co-ao {
+    background-position: 85.278% 100.765%;
+}
+

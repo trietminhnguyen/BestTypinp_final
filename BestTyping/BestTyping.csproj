@@ -1,0 +1,521 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A1AAA8BF-FEBE-4DBD-A660-9B9E33D89A40}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BestTyping</RootNamespace>
+    <AssemblyName>BestTyping</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44368</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="hbehr.recaptcha, Version=1.9.0.36338, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ReCaptcha-AspNet.1.9.0\lib\net472\hbehr.recaptcha.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.Core.2.4.3\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.3\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.2.1.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.2.1.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.2.1.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AuthController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ExerciseTextSystemController.cs" />
+    <Compile Include="Areas\Admin\Controllers\HomeController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ManageAccountController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TextPracticeUserController.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\CompetitionController.cs" />
+    <Compile Include="Controllers\CompetitionsTypingController.cs" />
+    <Compile Include="Controllers\DashBoardEduController.cs" />
+    <Compile Include="Controllers\DashBoardStudentController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\TextPracticeController.cs" />
+    <Compile Include="Controllers\TypingGameController.cs" />
+    <Compile Include="Controllers\TypingTestAdvancedController.cs" />
+    <Compile Include="Controllers\TypingTestController.cs" />
+    <Compile Include="Controllers\TypingTestCustomController.cs" />
+    <Compile Include="Events\ChatScope.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\GeneralHelper.cs" />
+    <Compile Include="Hub\RequestJoinHub.cs" />
+    <Compile Include="Models\DataBestTyping.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataBestTyping.dbml</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DTO\ChatRequest.cs" />
+    <Compile Include="Models\DTO\CLASSROOMVIEW.cs" />
+    <Compile Include="Models\DTO\CLASSTEST.cs" />
+    <Compile Include="Models\DTO\COMPETITIONVIEWMODEL.cs" />
+    <Compile Include="Models\DTO\Conversation.cs" />
+    <Compile Include="Models\DTO\DASHBOARDEDU.cs" />
+    <Compile Include="Models\DTO\DASHBOARDSTU.cs" />
+    <Compile Include="Models\DTO\DASHBOARDVIEW.cs" />
+    <Compile Include="Models\DTO\EDITTEXTPRACTICEVIEW.cs" />
+    <Compile Include="Models\DTO\EXERCISETEXTSYSTEM.cs" />
+    <Compile Include="Models\DTO\GAMETYPING.cs" />
+    <Compile Include="Models\DTO\GenerativeModel.cs" />
+    <Compile Include="Models\DTO\GLOBALTABLE.cs" />
+    <Compile Include="Models\DTO\LISTEXAMEDU.cs" />
+    <Compile Include="Models\DTO\RESULTCOMPETITIONVIEWMODEL.cs" />
+    <Compile Include="Models\DTO\ROOMSETTINGVIEW.cs" />
+    <Compile Include="Models\DTO\ROOMSTUVIEW.cs" />
+    <Compile Include="Models\DTO\SETTINGVIEW.cs" />
+    <Compile Include="Models\DTO\PROGRESSUSER.cs" />
+    <Compile Include="Models\DTO\TABLERESULTCOMPETITION.cs" />
+    <Compile Include="Models\DTO\TABLEJOINCOMPETITION.cs" />
+    <Compile Include="Models\DTO\TABLERESULTGAME.cs" />
+    <Compile Include="Models\DTO\TABLEVIEWMODEL.cs" />
+    <Compile Include="Models\DTO\TESTEDUTABLE.cs" />
+    <Compile Include="Models\DTO\TESTEDUVIEW.cs" />
+    <Compile Include="Models\DTO\TESTTABLE.cs" />
+    <Compile Include="Models\DTO\RANKTABLE.cs" />
+    <Compile Include="Models\DTO\TEXTPRACTICEMODELVIEW.cs" />
+    <Compile Include="Models\DTO\TEXTPRACTICETEST.cs" />
+    <Compile Include="Models\DTO\TEXTEDUVIEW.cs" />
+    <Compile Include="Models\DTO\TEXTPRACTICEVIEW.cs" />
+    <Compile Include="Models\DTO\TYPINGRESULTSETTING.cs" />
+    <Compile Include="Models\DTO\USERCOMPLETED.cs" />
+    <Compile Include="Models\DTO\USEREXAMEDU.cs" />
+    <Compile Include="Models\DTO\USERFAVORITE.cs" />
+    <Compile Include="Models\DTO\USERFILTER.cs" />
+    <Compile Include="Models\DTO\USERROOM.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\CustomAuthorizeAttribute.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Areas\Admin\Views\web.config" />
+    <Content Include="Areas\Admin\Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Areas\Admin\Views\Auth\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Home\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_SidebarAdmin.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageAccount\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\Index.cshtml" />
+    <Content Include="Models\DataBestTyping.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>DataBestTyping.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextBasic.cshtml" />
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextAdvanced.cshtml" />
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextCompetition.cshtml" />
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\AddText.cshtml" />
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextGame.cshtml" />
+    <Content Include="Areas\Admin\Views\ExerciseTextSystem\EditText.cshtml" />
+    <Content Include="Areas\Admin\Views\TextPracticeUser\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageAccount\AddAccount.cshtml" />
+    <Content Include="Areas\Admin\Views\ManageAccount\EditAccount.cshtml" />
+    <None Include="Models\DataBestTyping.dbml.layout">
+      <DependentUpon>DataBestTyping.dbml</DependentUpon>
+    </None>
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.3.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.3.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Theme\animated\confetti.js" />
+    <Content Include="Theme\css\bootstrap-icons.css" />
+    <Content Include="Theme\css\bootstrap.min-v2.css" />
+    <Content Include="Theme\css\bootstrap.min.css" />
+    <Content Include="Theme\css\checktesttpye.css" />
+    <Content Include="Theme\css\competition.css" />
+    <Content Include="Theme\css\competitionstyping.css" />
+    <Content Include="Theme\css\dashboardedu.css" />
+    <Content Include="Theme\css\dashboardstu.css" />
+    <Content Include="Theme\css\homepractice.css" />
+    <Content Include="Theme\css\kaiadmin.min.css" />
+    <Content Include="Theme\css\lesson.css" />
+    <Content Include="Theme\css\plugins.min.css" />
+    <Content Include="Theme\css\settinginfo.css" />
+    <Content Include="Theme\css\style.css" />
+    <Content Include="Theme\css\styles.min.css" />
+    <Content Include="Theme\css\tablegame.css" />
+    <Content Include="Theme\css\textpractice.css" />
+    <Content Include="Theme\css\typegame.css" />
+    <Content Include="Theme\css\typegame2.css" />
+    <Content Include="Theme\css\typegame3.css" />
+    <Content Include="Theme\css\typegame4.css" />
+    <Content Include="Theme\Datatable\datatables.min.css" />
+    <Content Include="Theme\Datatable\datatables.min.js" />
+    <Content Include="Theme\Datatable\pdfmake.min.js" />
+    <Content Include="Theme\Datatable\vfs_fonts.js" />
+    <Content Include="Theme\images\ai-icon.png" />
+    <Content Include="Theme\images\bg.jpg" />
+    <Content Include="Theme\images\businesswoman-using-tablet-analysis.jpg" />
+    <Content Include="Theme\images\colleagues-working-cozy-office-medium-shot.jpg" />
+    <Content Include="Theme\images\error.svg" />
+    <Content Include="Theme\images\facebook.png" />
+    <Content Include="Theme\images\faq_graphic.jpg" />
+    <Content Include="Theme\images\Finger_position_on_a_keyboard.png" />
+    <Content Include="Theme\images\goat.svg" />
+    <Content Include="Theme\images\google.png" />
+    <Content Include="Theme\images\green-check.png" />
+    <Content Include="Theme\images\icon_logo.png" />
+    <Content Include="Theme\images\icon_main2.png" />
+    <Content Include="Theme\images\image_Learn-how-to-type.png" />
+    <Content Include="Theme\images\image_Typing-game.jpg" />
+    <Content Include="Theme\images\image_Typing-game2.png" />
+    <Content Include="Theme\images\image_Typing-test.png" />
+    <Content Include="Theme\images\img_question.png" />
+    <Content Include="Theme\images\login-3.png" />
+    <Content Include="Theme\images\next.png" />
+    <Content Include="Theme\images\next.svg" />
+    <Content Include="Theme\images\rear-view-young-college-student.jpg" />
+    <Content Include="Theme\images\reload.svg" />
+    <Content Include="Theme\images\svgsprite-cmn.svg" />
+    <Content Include="Theme\images\theme-ap1.png" />
+    <Content Include="Theme\images\theme-ap2.png" />
+    <Content Include="Theme\images\theme-ap3.png" />
+    <Content Include="Theme\images\theme-ap4.png" />
+    <Content Include="Theme\images\theme-ap5.png" />
+    <Content Include="Theme\images\theme-ap6.png" />
+    <Content Include="Theme\images\theme-ap7.png" />
+    <Content Include="Theme\images\theme-ap8.png" />
+    <Content Include="Theme\images\theme-ap9.png" />
+    <Content Include="Theme\images\theme1.png" />
+    <Content Include="Theme\images\theme10.png" />
+    <Content Include="Theme\images\theme2.png" />
+    <Content Include="Theme\images\theme3.png" />
+    <Content Include="Theme\images\theme4.png" />
+    <Content Include="Theme\images\theme5.png" />
+    <Content Include="Theme\images\theme6.png" />
+    <Content Include="Theme\images\theme7.png" />
+    <Content Include="Theme\images\theme8.png" />
+    <Content Include="Theme\images\theme9.png" />
+    <Content Include="Theme\images\topics\step1.png" />
+    <Content Include="Theme\images\topics\step10.jpg" />
+    <Content Include="Theme\images\topics\step11.jpg" />
+    <Content Include="Theme\images\topics\step13.jpg" />
+    <Content Include="Theme\images\topics\step2.png" />
+    <Content Include="Theme\images\topics\step3.png" />
+    <Content Include="Theme\images\topics\step4.png" />
+    <Content Include="Theme\images\topics\step5.png" />
+    <Content Include="Theme\images\topics\step6.png" />
+    <Content Include="Theme\images\topics\step7.jpg" />
+    <Content Include="Theme\images\topics\step8.jpg" />
+    <Content Include="Theme\images\topics\step9.jpg" />
+    <Content Include="Theme\images\topics\undraw_Graduation_re_gthn.png" />
+    <Content Include="Theme\js\addtextedu.js" />
+    <Content Include="Theme\js\addtextpractice.js" />
+    <Content Include="Theme\js\bootstrap-notify.min.js" />
+    <Content Include="Theme\js\bootstrap.bundle.min.js" />
+    <Content Include="Theme\js\bootstrap.min.js" />
+    <Content Include="Theme\js\checktyping.js" />
+    <Content Include="Theme\js\checktypingadvanced.js" />
+    <Content Include="Theme\js\checktypingcustom.js" />
+    <Content Include="Theme\js\click-scroll.js" />
+    <Content Include="Theme\js\competitionstyping.js" />
+    <Content Include="Theme\js\competition.js" />
+    <Content Include="Theme\js\createtestedu.js" />
+    <Content Include="Theme\js\custom.js" />
+    <Content Include="Theme\js\dashboardedu.js" />
+    <Content Include="Theme\js\datatables.min.js" />
+    <Content Include="Theme\js\edittextedu.js" />
+    <Content Include="Theme\js\edittextpractice.js" />
+    <Content Include="Theme\js\game3typing.js" />
+    <Content Include="Theme\js\game2typing.js" />
+    <Content Include="Theme\js\game4typing.js" />
+    <Content Include="Theme\js\gametyping.js" />
+    <Content Include="Theme\js\howler.min.js" />
+    <Content Include="Theme\js\jquery-3.7.1.min.js" />
+    <Content Include="Theme\js\jquery.min.js" />
+    <Content Include="Theme\js\jquery.scrollbar.min.js" />
+    <Content Include="Theme\js\jquery.sticky.js" />
+    <Content Include="Theme\js\kaiadmin.min.js" />
+    <Content Include="Theme\js\login-social.js" />
+    <Content Include="Theme\js\main.js" />
+    <Content Include="Theme\js\managegroup.js" />
+    <Content Include="Theme\js\mytextedu.js" />
+    <Content Include="Theme\js\mytextpractice.js" />
+    <Content Include="Theme\js\popper.min.js" />
+    <Content Include="Theme\js\settingroomedu.js" />
+    <Content Include="Theme\js\settinguser.js" />
+    <Content Include="Theme\js\testtypingeduaction.js" />
+    <Content Include="Theme\js\textpracticetest.js" />
+    <Content Include="Theme\js\webfont.min.js" />
+    <Content Include="Theme\sound\error.mp3" />
+    <Content Include="Theme\sound\key-sound_Default.wav" />
+    <Content Include="Theme\sound\public_sounds_beep.wav" />
+    <Content Include="Theme\sound\public_sounds_correct.wav" />
+    <Content Include="Theme\sound\typewriter.mp3" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\_LayoutUser.cshtml" />
+    <Content Include="Theme\fonts\bootstrap-icons.woff" />
+    <Content Include="Theme\fonts\bootstrap-icons.woff2" />
+    <Content Include="Views\Shared\_PartialFooter.cshtml" />
+    <Content Include="Views\Home\CheckTyping.cshtml" />
+    <Content Include="Views\Shared\_PartialNavTop.cshtml" />
+    <Content Include="Views\Home\GameTyping.cshtml" />
+    <Content Include="Views\Home\Game2Typing.cshtml" />
+    <Content Include="Views\Home\Game3Typing.cshtml" />
+    <Content Include="Views\Home\Game4Typing.cshtml" />
+    <Content Include="Views\Account\VerifyEmail.cshtml" />
+    <Content Include="Views\Home\CheckTypingAdvanced.cshtml" />
+    <Content Include="Views\Home\CheckTypingCustom.cshtml" />
+    <Content Include="Views\Home\Settings.cshtml" />
+    <Content Include="Views\Home\CompetitionsTyping.cshtml" />
+    <Content Include="Views\Home\_PartialSideBarTest.cshtml" />
+    <Content Include="Views\Home\TextPractice.cshtml" />
+    <Content Include="Views\Home\TextPracticeNew.cshtml" />
+    <Content Include="Views\Home\CreateTextPractice.cshtml" />
+    <Content Include="Views\Home\MyTextPractice.cshtml" />
+    <Content Include="Views\Home\EditTextPractice.cshtml" />
+    <Content Include="Views\Home\TextPracticeLike.cshtml" />
+    <Content Include="Views\Home\TextPracticeTest.cshtml" />
+    <Content Include="Views\Competition\Competitions.cshtml" />
+    <Content Include="Views\Home\_PartialSideBarEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\DashboardEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\ManageGroupEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\SettingClassRoom.cshtml" />
+    <Content Include="Views\DashBoardEdu\TextTestEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\MyTextTestEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\EditTextTestEdu.cshtml" />
+    <Content Include="Views\DashBoardStudent\DashboardStudent.cshtml" />
+    <Content Include="Views\DashBoardStudent\_PartialSideBarStu.cshtml" />
+    <Content Include="Views\DashBoardStudent\RoomStu.cshtml" />
+    <Content Include="Views\DashBoardEdu\TestEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\MyTestEdu.cshtml" />
+    <Content Include="Views\DashBoardStudent\EventAction.cshtml" />
+    <Content Include="Views\DashBoardStudent\TestTypingEduAction.cshtml" />
+    <Content Include="Views\DashBoardEdu\ListMyTestEdu.cshtml" />
+    <Content Include="Views\DashBoardEdu\ExamListEdu.cshtml" />
+    <Content Include="Views\DashBoardStudent\MyExamResult.cshtml" />
+    <Content Include="Views\Home\TypingPractice.cshtml" />
+    <Content Include="Views\Home\Lesson.cshtml" />
+    <Content Include="Theme\animated\complete.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Areas\Admin\Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>52743</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44368/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

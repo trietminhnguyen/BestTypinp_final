@@ -1,0 +1,129 @@
+﻿
+@{
+    ViewBag.Title = "TypingPractice";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+
+    // Danh sách các bài học theo nhóm
+    var lessons = new Dictionary<string, List<string>>
+    {
+        ["Home Row (Hàng phím cơ bản)"] = new List<string>
+{
+            "f & j", "d & k", "s & l", "a & ;", "g & h",
+            "fg & hj", "df & jk", "sa & l;", "fd & kj", "as & ;l",
+            "gg & hh", "fgf & jh j"
+        },
+        ["Top Row (Hàng phím trên)"] = new List<string>
+{
+            "r & u", "e & i", "w & o", "q & p", "ty & ui",
+            "re & iu", "ew & oi", "qw & op", "tr & yu", "er & iu",
+            "rt & yu", "rt ty & yu ui", "qwe & iop"
+        },
+        ["Bottom Row (Hàng phím dưới)"] = new List<string>
+{
+            "v & m", "c & ,", "x & .", "z & /", "cv & m,", "xc & .,",
+            "zx & /.", "vb & nm", "xcv & nm,", "zxcv & bn nm,", "vc & ,m"
+        },
+        ["Home & Top Row (Hàng phím cơ bản & Hàng phím trên)"] = new List<string>
+{
+            "rf & uj", "ed & ik", "ws & ol", "qa & p;", "fr & ju",
+            "de & ki", "sw & lo", "aq & ;p", "ft & j y", "gy & hu",
+            "gtr & huy", "sdf & jkl", "asdf & jkl;"
+        },
+        ["Home & Bottom Row (Hàng phím cơ bản & Hàng phím dưới)"] = new List<string>
+{
+            "fv & jm", "dc & k,", "sx & l.", "az & ;/", "fdv & jkm",
+            "sadc & ;l k,", "asf & ;jl", "fvb & jmn", "gvc & h m,", "asf & ;lj"
+        },
+        ["Multi-Row (Nhiều hàng phím)"] = new List<string>
+{
+            "qaz & p;/", "wsx & ol.", "edc & ik,", "rfv & ujm"
+        }
+    };
+    var qwertyClasses = new List<string>
+{
+        "qwerty-C-A","qwerty-C-A-accent","qwerty-C-AA-accent","qwerty-C-AE-accent",
+        "qwerty-C-AN","qwerty-C-AN-accent","qwerty-C-AO-accent","qwerty-C-AP",
+        "qwerty-C-BN","qwerty-C-BP","qwerty-C-C","qwerty-C-Csmi",
+        "qwerty-C-DK","qwerty-C-EI","qwerty-C-FJ","qwerty-C-GH",
+        "qwerty-C-IO-accent","qwerty-C-QC","qwerty-C-QM","qwerty-C-QP",
+        "qwerty-C-RU","qwerty-C-SL","qwerty-C-TY","qwerty-C-TZ",
+        "qwerty-C-UU-accent","qwerty-C-Uu-accent2","qwerty-C-V","qwerty-C-VM",
+        "qwerty-C-WN","qwerty-C-WO","qwerty-C-X","qwerty-C-XB",
+        "qwerty-C-Xcln","qwerty-C-Xcln_2","qwerty-C-Y-und","qwerty-C-Z",
+        "qwerty-C-ZM","qwerty-C-ZN","qwerty-C-ZO","qwerty-R-a",
+        "qwerty-R-a-accent","qwerty-R-aa-accent","qwerty-R-an","qwerty-R-an-accent",
+        "qwerty-R-ao-accent","qwerty-R-ay","qwerty-R-bn","qwerty-R-bp",
+        "qwerty-R-c","qwerty-R-caps","qwerty-R-co-ao"
+    };
+    int lessonNumber = 1;
+}
+<link href="~/Theme/css/homepractice.css" rel="stylesheet" />
+<header class="site-header-two">
+    @Html.Partial("_PartialNavTop")
+</header>
+<div class="wrapper container">
+    <div class="summary">
+        <span id="summary_percent" class="summary_value">0%</span>
+        <span>progress</span>
+        <span class="summary_spread"></span>
+        <span id="summary_count" class="summary_value">0/126</span>
+        <span>lesson</span>
+    </div>
+    @foreach (var group in lessons)
+    {
+        <h2 class="heading">@group.Key</h2>
+        <div class="leson_wrapper">
+            @for (int i = 0; i < group.Value.Count; i++)
+            {
+                var lessonClassMain = qwertyClasses[(i * 2) % qwertyClasses.Count];
+                var lessonClassReview = qwertyClasses[(i * 2 + 1) % qwertyClasses.Count];
+                var keyName = group.Value[i];
+
+                // Bài chính
+                <a href="@Url.Action("Lesson","Home", new {program = lessonNumber})" class="lesson_item">
+                    <div class="content">
+                        <div class="ls_num">@lessonNumber</div>
+                        <div class="boxicon e-qwerty @lessonClassMain">
+                            <div class="complete_check"></div>
+                        </div>
+                        <div class="ls_name">Keys @keyName</div>
+                    </div>
+                </a>
+                lessonNumber++;
+                // Bài review
+                <a href="@Url.Action("Lesson","Home", new {program = lessonNumber})" class="lesson_item">
+                    <div class="content">
+                        <div class="ls_num">@lessonNumber</div>
+                        <div class="boxicon e-qwerty @lessonClassReview">
+                            <div class="complete_check"></div>
+                        </div>
+                        <div class="ls_name">Review @keyName</div>
+                    </div>
+                </a>
+                lessonNumber++;
+            }
+        </div>
+    }
+</div>
+<script>
+    $(document).ready(function () {
+        let completedLessons = JSON.parse(localStorage.getItem("completedLessons")) || [];
+
+        const $lessonItems = $(".lesson_item");
+        const totalLessons = $lessonItems.length;
+        const completedCount = completedLessons.length;
+
+        // Hiển thị dấu check cho bài đã hoàn thành
+        $lessonItems.each(function () {
+            const lessonNumber = parseInt($(this).find(".ls_num").text().trim(), 10);
+            if (completedLessons.includes(lessonNumber)) {
+                $(this).find(".complete_check").css("display", "block");
+            }
+        });
+
+        // Tính % và cập nhật giao diện
+        const percent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+        $("#summary_percent").text(percent + "%");
+        $("#summary_count").text(completedCount + "/" + totalLessons);
+    });
+</script>

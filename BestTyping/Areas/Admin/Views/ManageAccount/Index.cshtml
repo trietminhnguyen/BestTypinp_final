@@ -1,0 +1,138 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+@model ICollection<BestTyping.Models.USER>
+  
+<div class="container">
+    <div class="page-inner">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header" style="display:flex;justify-content:space-between">
+                        <h4 class="card-title">Tài khoản</h4>
+                        <a href="@Url.Action("AddAccount","ManageAccount")" class="btn btn-primary btn-round">Thêm tài khoản</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <div id="basic-datatables_wrapper" class="dataTables_wrapper container-fluid dt-bootstrap4">
+                                    <div class="col-sm-12">
+                                        <table id="basic-datatables" class="display table table-striped table-hover" style="width:100%">
+                                            <thead>
+                                                <tr>
+                                                    <th>Họ tên</th>
+                                                    <th>Email</th>
+                                                    <th>Ngày tạo</th>
+                                                    <th>Loại tài khoản</th>
+                                                    <th>Khóa tài khoản</th>
+                                                    <th>Hành động</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var item in Model)
+                                                {
+                                                    <tr>
+                                                        <td>@item.HoTen</td>
+                                                        <td>@item.Email</td>
+                                                        <td>@(DateTimeOffset.FromUnixTimeMilliseconds(item.CreateDate ?? 0).DateTime.ToString("yyyy-MM-dd HH:mm:ss"))</td>
+                                                        <td>Người dùng</td>
+                                                        <td>
+                                                            <div class="switch-content">
+                                                                <input type="checkbox" id="checkbox-@item.Id" @(item.IsEnable == true ? "" : "checked" ) onchange="lockAccount(@item.Id)">
+                                                                <label class="switch" for="checkbox-@item.Id">
+                                                                    <span class="slider"></span>
+                                                                </label>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-button-action">
+                                                                <a href="@Url.Action("EditAccount", "ManageAccount", new {id=item.Id})" data-bs-toggle="tooltip" title="" class="btn btn-link btn-primary btn-lg" data-original-title="Edit Task">
+                                                                    <i class="fa fa-edit"></i>
+                                                                </a>
+                                                                <button type="button" data-id="@item.Id"  data-bs-toggle="tooltip" title="" class="btn btn-link btn-danger btn-delete" data-original-title="Remove">
+                                                                    <i class="fa fa-times"></i>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                }
+
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#basic-datatables").DataTable();
+    });
+
+    $(".btn-delete").on("click", function () {
+        let id = $(this).data("id");
+
+        Swal.fire({
+            icon: 'warning',
+            title: "Xác nhận xóa",
+            html: `<strong>Bạn có chắc muốn xóa tài khoản này không?</strong>`,
+            showCancelButton: true,
+            confirmButtonText: 'Xóa',
+            cancelButtonText: 'Hủy',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                deleteAccount(id);
+            }
+        });
+    });
+
+    function lockAccount(value) {
+        $.ajax({
+            type: 'post',
+            url: '@Url.Action("LockAccount","ManageAccount")',
+            data: {
+                id: value
+            },
+            success: function (response) {
+                if (response.code == 200) {
+                    
+                } else {
+
+                    console.log(response.msg);
+                }
+            },
+            error: function (err) {
+                // Xử lý lỗi nếu có
+                console.log(err);
+            }
+        });
+    }
+    function deleteAccount(value) {
+        const table = $("#basic-datatables").DataTable();
+        $.ajax({
+            type: 'post',
+            url: '@Url.Action("DeleteAccount","ManageAccount")',
+            data: {
+                id: value
+            },
+            success: function (response) {
+                if (response.code == 200) {
+                    table.row($(`button[data-id="${value}"]`).parents('tr')).remove().draw(false);
+                } else {
+                    console.log(response.msg);
+                }
+            },
+            error: function (err) {
+                // Xử lý lỗi nếu có
+                console.log(err);
+            }
+        });
+    }
+</script>
+
