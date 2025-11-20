@@ -16,7 +16,7 @@ namespace BestTyping.Controllers
     public class TextPracticeController : Controller
     {
         private static readonly HttpClient _client = new HttpClient();
-        private const string GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+        private const string GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
         DataBestTypingDataContext db = new DataBestTypingDataContext();
         // GET: TextPractice
         public ActionResult Index()

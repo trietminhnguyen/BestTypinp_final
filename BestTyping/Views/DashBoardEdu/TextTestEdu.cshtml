@@ -32,18 +32,18 @@
         <main class="content col-md-11 px-3 py-2">
             <div class="dashboard_wrapper">
                 <div class="dashboard_wrapper-nav">
-                    <h3>Quản lý văn bản</h3>
+                    <h3>Tạo văn bản dùng để kiểm tra</h3>
                     <ul class="list-group flex-row nav__tab">
                         <li class="nav-item">
                             <a href="@Url.Action("TextTestEdu","DashBoardEdu")" id="top-ranking-tab" class="button__tab-background show" data-tab="list-member">
                                 <i class="fa fa-plus nav__tab-icon" aria-hidden="true"></i>
-                                <span>Tạo văn bản</span>
+                                <span>Tạo văn bản dùng kiểm tra</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a href="@Url.Action("MyTextTestEdu","DashBoardEdu")" id="tests-taken-tab" class="button__tab-background" data-tab="browse-members">
                                 <i class="fa fa-file-text-o nav__tab-icon" aria-hidden="true"></i>
-                                <span>Văn bản của tôi</span>
+                                <span>Văn bản dùng để kiểm tra đã tạo</span>
                             </a>
                         </li>                     
                     </ul>
@@ -51,7 +51,7 @@
                         <div class="tab__wrapper-content">
                             <div class="container">
                                 <div class="title-textpractice">
-                                    <p>Tạo văn bản</p>
+                                    <p>Tạo văn bản kiểm tra</p>
                                 </div>
                                 <div class="textpractice_form">
                                     <div class="textpractice_form-item">
@@ -77,10 +77,10 @@
                                                 <label for="contenttext">Nội dung</label>
                                             </div>
                                             <div class="col-lg-6 d-flex flex-column justify-content-end">
-                                                <button type="button" class="btn-default" onclick="toggleFormAsk()">Ai Đề xuất văn bản</button>
+                                                <button type="button" class="btn-default" onclick="toggleFormAsk()"> Nhấn vào đây nếu bạn muốn trí tuệ nhân tạo để đề xuất văn bản 🥰</button>
                                                 <div id="form-ask" class="d-flex flex-column justify-content-end d-none">
-                                                    <p style="font-size:16px;color:#000;margin:12px 0;padding:0">Ghi chú: Nhớ chọn đúng ngôn ngữ và nhập chủ đề trước khi gửi: </p>
-                                                    <strong style="margin-bottom:4px;">Ví dụ: du lịch</strong>
+                                                    <p style="font-size:16px;color:#000;margin:12px 0">Ghi chú: Nhớ chọn đúng ngôn ngữ và nhập chủ đề trước khi gửi nhé💕!!!: </p>
+                                                    <strong style="margin-bottom:4px;">Ví dụ: du lịch, quê hương,...</strong>
                                                     <div class="d-flex">
                                                         <input class="form-control" placeholder="Nhập chủ đề" id="content-ask" />
                                                         <button class="btn-default" onclick="submitAsk(this)" style="margin-left:8px;">Tạo</button>

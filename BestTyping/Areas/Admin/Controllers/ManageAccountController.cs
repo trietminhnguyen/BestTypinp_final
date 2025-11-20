@@ -114,7 +114,7 @@ namespace BestTyping.Areas.Admin.Controllers
             {
                 return Json(new { code = 400, msg = "Không tồn tại!" });
             }
-            finduser.IsEnable = !finduser.IsEnable;
+            finduser.IsDelete = !finduser.IsDelete;
             db.SubmitChanges();
             return Json(new { code = 200 });
         }

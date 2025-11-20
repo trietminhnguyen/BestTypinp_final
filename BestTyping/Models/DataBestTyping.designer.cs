@@ -22,7 +22,7 @@ namespace BestTyping.Models
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="DbBestTyping")]
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="BestTypingDB")]
 	public partial class DataBestTypingDataContext : System.Data.Linq.DataContext
 	{
 		
@@ -51,9 +51,15 @@ namespace BestTyping.Models
     partial void InsertTESTEDU(TESTEDU instance);
     partial void UpdateTESTEDU(TESTEDU instance);
     partial void DeleteTESTEDU(TESTEDU instance);
+    partial void InsertTEXTPRACTICE(TEXTPRACTICE instance);
+    partial void UpdateTEXTPRACTICE(TEXTPRACTICE instance);
+    partial void DeleteTEXTPRACTICE(TEXTPRACTICE instance);
     partial void InsertTEXTTESTEDU(TEXTTESTEDU instance);
     partial void UpdateTEXTTESTEDU(TEXTTESTEDU instance);
     partial void DeleteTEXTTESTEDU(TEXTTESTEDU instance);
+    partial void InsertTYPEACCOUNT(TYPEACCOUNT instance);
+    partial void UpdateTYPEACCOUNT(TYPEACCOUNT instance);
+    partial void DeleteTYPEACCOUNT(TYPEACCOUNT instance);
     partial void InsertTYPINGRESULTEDU(TYPINGRESULTEDU instance);
     partial void UpdateTYPINGRESULTEDU(TYPINGRESULTEDU instance);
     partial void DeleteTYPINGRESULTEDU(TYPINGRESULTEDU instance);
@@ -66,9 +72,6 @@ namespace BestTyping.Models
     partial void InsertUSER(USER instance);
     partial void UpdateUSER(USER instance);
     partial void DeleteUSER(USER instance);
-    partial void InsertTEXTPRACTICE(TEXTPRACTICE instance);
-    partial void UpdateTEXTPRACTICE(TEXTPRACTICE instance);
-    partial void DeleteTEXTPRACTICE(TEXTPRACTICE instance);
     #endregion
 		
 		public DataBestTypingDataContext(string connection) : 
@@ -94,11 +97,9 @@ namespace BestTyping.Models
 		{
 			OnCreated();
 		}
-
         public DataBestTypingDataContext() : base(System.Configuration.ConfigurationManager.ConnectionStrings["DbBestTypingConnectionString"].ConnectionString)
         {
         }
-
         public System.Data.Linq.Table<CLASSROOM> CLASSROOMs
 		{
 			get
@@ -155,6 +156,14 @@ namespace BestTyping.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<TEXTPRACTICE> TEXTPRACTICEs
+		{
+			get
+			{
+				return this.GetTable<TEXTPRACTICE>();
+			}
+		}
+		
 		public System.Data.Linq.Table<TEXTTESTEDU> TEXTTESTEDUs
 		{
 			get
@@ -202,14 +211,6 @@ namespace BestTyping.Models
 				return this.GetTable<USER>();
 			}
 		}
-		
-		public System.Data.Linq.Table<TEXTPRACTICE> TEXTPRACTICEs
-		{
-			get
-			{
-				return this.GetTable<TEXTPRACTICE>();
-			}
-		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.CLASSROOM")]
@@ -239,6 +240,10 @@ namespace BestTyping.Models
 		private System.Nullable<long> _CreateDate;
 		
 		private string _ListUserRequest;
+		
+		private EntitySet<TYPINGRESULTEDU> _TYPINGRESULTEDUs;
+		
+		private EntityRef<USER> _USER;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -270,6 +275,8 @@ namespace BestTyping.Models
 		
 		public CLASSROOM()
 		{
+			this._TYPINGRESULTEDUs = new EntitySet<TYPINGRESULTEDU>(new Action<TYPINGRESULTEDU>(this.attach_TYPINGRESULTEDUs), new Action<TYPINGRESULTEDU>(this.detach_TYPINGRESULTEDUs));
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -384,6 +391,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserCreate != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserCreateChanging(value);
 					this.SendPropertyChanging();
 					this._UserCreate = value;
@@ -493,6 +504,53 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="CLASSROOM_TYPINGRESULTEDU", Storage="_TYPINGRESULTEDUs", ThisKey="ClassRoomId", OtherKey="ClassRoomId")]
+		public EntitySet<TYPINGRESULTEDU> TYPINGRESULTEDUs
+		{
+			get
+			{
+				return this._TYPINGRESULTEDUs;
+			}
+			set
+			{
+				this._TYPINGRESULTEDUs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_CLASSROOM", Storage="_USER", ThisKey="UserCreate", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.CLASSROOMs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.CLASSROOMs.Add(this);
+						this._UserCreate = value.Id;
+					}
+					else
+					{
+						this._UserCreate = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -511,6 +569,18 @@ namespace BestTyping.Models
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_TYPINGRESULTEDUs(TYPINGRESULTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.CLASSROOM = this;
+		}
+		
+		private void detach_TYPINGRESULTEDUs(TYPINGRESULTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.CLASSROOM = null;
 		}
 	}
 	
@@ -532,6 +602,8 @@ namespace BestTyping.Models
 		
 		private System.Nullable<int> _WPMTotNhat;
 		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -552,6 +624,7 @@ namespace BestTyping.Models
 		
 		public USERPROGESS()
 		{
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -586,6 +659,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserID != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserIDChanging(value);
 					this.SendPropertyChanging();
 					this._UserID = value;
@@ -675,6 +752,40 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_USERPROGESS", Storage="_USER", ThisKey="UserID", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.USERPROGESSes.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.USERPROGESSes.Add(this);
+						this._UserID = value.Id;
+					}
+					else
+					{
+						this._UserID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -722,6 +833,12 @@ namespace BestTyping.Models
 		
 		private System.Nullable<bool> _isOpen;
 		
+		private EntityRef<EXERCISELANGUAGE> _EXERCISELANGUAGE;
+		
+		private EntityRef<EXERCISETEXT> _EXERCISETEXT;
+		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -750,6 +867,9 @@ namespace BestTyping.Models
 		
 		public COMPETITION()
 		{
+			this._EXERCISELANGUAGE = default(EntityRef<EXERCISELANGUAGE>);
+			this._EXERCISETEXT = default(EntityRef<EXERCISETEXT>);
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -864,6 +984,10 @@ namespace BestTyping.Models
 			{
 				if ((this._LanguageId != value))
 				{
+					if (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnLanguageIdChanging(value);
 					this.SendPropertyChanging();
 					this._LanguageId = value;
@@ -884,6 +1008,10 @@ namespace BestTyping.Models
 			{
 				if ((this._ExerciseTextID != value))
 				{
+					if (this._EXERCISETEXT.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnExerciseTextIDChanging(value);
 					this.SendPropertyChanging();
 					this._ExerciseTextID = value;
@@ -924,6 +1052,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserCreate != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserCreateChanging(value);
 					this.SendPropertyChanging();
 					this._UserCreate = value;
@@ -949,6 +1081,108 @@ namespace BestTyping.Models
 					this._isOpen = value;
 					this.SendPropertyChanged("isOpen");
 					this.OnisOpenChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_COMPETITION", Storage="_EXERCISELANGUAGE", ThisKey="LanguageId", OtherKey="LanguageID", IsForeignKey=true)]
+		public EXERCISELANGUAGE EXERCISELANGUAGE
+		{
+			get
+			{
+				return this._EXERCISELANGUAGE.Entity;
+			}
+			set
+			{
+				EXERCISELANGUAGE previousValue = this._EXERCISELANGUAGE.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISELANGUAGE.Entity = null;
+						previousValue.COMPETITIONs.Remove(this);
+					}
+					this._EXERCISELANGUAGE.Entity = value;
+					if ((value != null))
+					{
+						value.COMPETITIONs.Add(this);
+						this._LanguageId = value.LanguageID;
+					}
+					else
+					{
+						this._LanguageId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISELANGUAGE");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISETEXT_COMPETITION", Storage="_EXERCISETEXT", ThisKey="ExerciseTextID", OtherKey="ExerciseTextID", IsForeignKey=true)]
+		public EXERCISETEXT EXERCISETEXT
+		{
+			get
+			{
+				return this._EXERCISETEXT.Entity;
+			}
+			set
+			{
+				EXERCISETEXT previousValue = this._EXERCISETEXT.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISETEXT.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISETEXT.Entity = null;
+						previousValue.COMPETITIONs.Remove(this);
+					}
+					this._EXERCISETEXT.Entity = value;
+					if ((value != null))
+					{
+						value.COMPETITIONs.Add(this);
+						this._ExerciseTextID = value.ExerciseTextID;
+					}
+					else
+					{
+						this._ExerciseTextID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISETEXT");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_COMPETITION", Storage="_USER", ThisKey="UserCreate", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.COMPETITIONs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.COMPETITIONs.Add(this);
+						this._UserCreate = value.Id;
+					}
+					else
+					{
+						this._UserCreate = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
 				}
 			}
 		}
@@ -986,6 +1220,10 @@ namespace BestTyping.Models
 		
 		private string _Description;
 		
+		private EntitySet<EXERCISETEXT> _EXERCISETEXTs;
+		
+		private EntitySet<TYPINGRESULTGAME> _TYPINGRESULTGAMEs;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -1000,6 +1238,8 @@ namespace BestTyping.Models
 		
 		public EXERCISE()
 		{
+			this._EXERCISETEXTs = new EntitySet<EXERCISETEXT>(new Action<EXERCISETEXT>(this.attach_EXERCISETEXTs), new Action<EXERCISETEXT>(this.detach_EXERCISETEXTs));
+			this._TYPINGRESULTGAMEs = new EntitySet<TYPINGRESULTGAME>(new Action<TYPINGRESULTGAME>(this.attach_TYPINGRESULTGAMEs), new Action<TYPINGRESULTGAME>(this.detach_TYPINGRESULTGAMEs));
 			OnCreated();
 		}
 		
@@ -1063,6 +1303,32 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISE_EXERCISETEXT", Storage="_EXERCISETEXTs", ThisKey="ExerciseId", OtherKey="ExerciseID")]
+		public EntitySet<EXERCISETEXT> EXERCISETEXTs
+		{
+			get
+			{
+				return this._EXERCISETEXTs;
+			}
+			set
+			{
+				this._EXERCISETEXTs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISE_TYPINGRESULTGAME", Storage="_TYPINGRESULTGAMEs", ThisKey="ExerciseId", OtherKey="ExerciseId")]
+		public EntitySet<TYPINGRESULTGAME> TYPINGRESULTGAMEs
+		{
+			get
+			{
+				return this._TYPINGRESULTGAMEs;
+			}
+			set
+			{
+				this._TYPINGRESULTGAMEs.Assign(value);
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1082,6 +1348,30 @@ namespace BestTyping.Models
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
+		
+		private void attach_EXERCISETEXTs(EXERCISETEXT entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISE = this;
+		}
+		
+		private void detach_EXERCISETEXTs(EXERCISETEXT entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISE = null;
+		}
+		
+		private void attach_TYPINGRESULTGAMEs(TYPINGRESULTGAME entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISE = this;
+		}
+		
+		private void detach_TYPINGRESULTGAMEs(TYPINGRESULTGAME entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISE = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.EXERCISELANGUAGE")]
@@ -1095,6 +1385,14 @@ namespace BestTyping.Models
 		private string _LanguageName;
 		
 		private string _LanguageAvatar;
+		
+		private EntitySet<COMPETITION> _COMPETITIONs;
+		
+		private EntitySet<EXERCISETEXT> _EXERCISETEXTs;
+		
+		private EntitySet<TEXTPRACTICE> _TEXTPRACTICEs;
+		
+		private EntitySet<TEXTTESTEDU> _TEXTTESTEDUs;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1110,6 +1408,10 @@ namespace BestTyping.Models
 		
 		public EXERCISELANGUAGE()
 		{
+			this._COMPETITIONs = new EntitySet<COMPETITION>(new Action<COMPETITION>(this.attach_COMPETITIONs), new Action<COMPETITION>(this.detach_COMPETITIONs));
+			this._EXERCISETEXTs = new EntitySet<EXERCISETEXT>(new Action<EXERCISETEXT>(this.attach_EXERCISETEXTs), new Action<EXERCISETEXT>(this.detach_EXERCISETEXTs));
+			this._TEXTPRACTICEs = new EntitySet<TEXTPRACTICE>(new Action<TEXTPRACTICE>(this.attach_TEXTPRACTICEs), new Action<TEXTPRACTICE>(this.detach_TEXTPRACTICEs));
+			this._TEXTTESTEDUs = new EntitySet<TEXTTESTEDU>(new Action<TEXTTESTEDU>(this.attach_TEXTTESTEDUs), new Action<TEXTTESTEDU>(this.detach_TEXTTESTEDUs));
 			OnCreated();
 		}
 		
@@ -1173,6 +1475,58 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_COMPETITION", Storage="_COMPETITIONs", ThisKey="LanguageID", OtherKey="LanguageId")]
+		public EntitySet<COMPETITION> COMPETITIONs
+		{
+			get
+			{
+				return this._COMPETITIONs;
+			}
+			set
+			{
+				this._COMPETITIONs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_EXERCISETEXT", Storage="_EXERCISETEXTs", ThisKey="LanguageID", OtherKey="LanguageID")]
+		public EntitySet<EXERCISETEXT> EXERCISETEXTs
+		{
+			get
+			{
+				return this._EXERCISETEXTs;
+			}
+			set
+			{
+				this._EXERCISETEXTs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_TEXTPRACTICE", Storage="_TEXTPRACTICEs", ThisKey="LanguageID", OtherKey="LanguageID")]
+		public EntitySet<TEXTPRACTICE> TEXTPRACTICEs
+		{
+			get
+			{
+				return this._TEXTPRACTICEs;
+			}
+			set
+			{
+				this._TEXTPRACTICEs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_TEXTTESTEDU", Storage="_TEXTTESTEDUs", ThisKey="LanguageID", OtherKey="LanguageID")]
+		public EntitySet<TEXTTESTEDU> TEXTTESTEDUs
+		{
+			get
+			{
+				return this._TEXTTESTEDUs;
+			}
+			set
+			{
+				this._TEXTTESTEDUs.Assign(value);
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1192,6 +1546,54 @@ namespace BestTyping.Models
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
+		
+		private void attach_COMPETITIONs(COMPETITION entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = this;
+		}
+		
+		private void detach_COMPETITIONs(COMPETITION entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = null;
+		}
+		
+		private void attach_EXERCISETEXTs(EXERCISETEXT entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = this;
+		}
+		
+		private void detach_EXERCISETEXTs(EXERCISETEXT entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = null;
+		}
+		
+		private void attach_TEXTPRACTICEs(TEXTPRACTICE entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = this;
+		}
+		
+		private void detach_TEXTPRACTICEs(TEXTPRACTICE entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = null;
+		}
+		
+		private void attach_TEXTTESTEDUs(TEXTTESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = this;
+		}
+		
+		private void detach_TEXTTESTEDUs(TEXTTESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISELANGUAGE = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.EXERCISETEXT")]
@@ -1209,6 +1611,14 @@ namespace BestTyping.Models
 		private System.Nullable<int> _LanguageID;
 		
 		private System.Nullable<bool> _Status;
+		
+		private EntitySet<COMPETITION> _COMPETITIONs;
+		
+		private EntitySet<TYPINGRESULT> _TYPINGRESULTs;
+		
+		private EntityRef<EXERCISE> _EXERCISE;
+		
+		private EntityRef<EXERCISELANGUAGE> _EXERCISELANGUAGE;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -1228,6 +1638,10 @@ namespace BestTyping.Models
 		
 		public EXERCISETEXT()
 		{
+			this._COMPETITIONs = new EntitySet<COMPETITION>(new Action<COMPETITION>(this.attach_COMPETITIONs), new Action<COMPETITION>(this.detach_COMPETITIONs));
+			this._TYPINGRESULTs = new EntitySet<TYPINGRESULT>(new Action<TYPINGRESULT>(this.attach_TYPINGRESULTs), new Action<TYPINGRESULT>(this.detach_TYPINGRESULTs));
+			this._EXERCISE = default(EntityRef<EXERCISE>);
+			this._EXERCISELANGUAGE = default(EntityRef<EXERCISELANGUAGE>);
 			OnCreated();
 		}
 		
@@ -1262,6 +1676,10 @@ namespace BestTyping.Models
 			{
 				if ((this._ExerciseID != value))
 				{
+					if (this._EXERCISE.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnExerciseIDChanging(value);
 					this.SendPropertyChanging();
 					this._ExerciseID = value;
@@ -1302,6 +1720,10 @@ namespace BestTyping.Models
 			{
 				if ((this._LanguageID != value))
 				{
+					if (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnLanguageIDChanging(value);
 					this.SendPropertyChanging();
 					this._LanguageID = value;
@@ -1331,6 +1753,100 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISETEXT_COMPETITION", Storage="_COMPETITIONs", ThisKey="ExerciseTextID", OtherKey="ExerciseTextID")]
+		public EntitySet<COMPETITION> COMPETITIONs
+		{
+			get
+			{
+				return this._COMPETITIONs;
+			}
+			set
+			{
+				this._COMPETITIONs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISETEXT_TYPINGRESULT", Storage="_TYPINGRESULTs", ThisKey="ExerciseTextID", OtherKey="ExerciseTextID")]
+		public EntitySet<TYPINGRESULT> TYPINGRESULTs
+		{
+			get
+			{
+				return this._TYPINGRESULTs;
+			}
+			set
+			{
+				this._TYPINGRESULTs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISE_EXERCISETEXT", Storage="_EXERCISE", ThisKey="ExerciseID", OtherKey="ExerciseId", IsForeignKey=true)]
+		public EXERCISE EXERCISE
+		{
+			get
+			{
+				return this._EXERCISE.Entity;
+			}
+			set
+			{
+				EXERCISE previousValue = this._EXERCISE.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISE.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISE.Entity = null;
+						previousValue.EXERCISETEXTs.Remove(this);
+					}
+					this._EXERCISE.Entity = value;
+					if ((value != null))
+					{
+						value.EXERCISETEXTs.Add(this);
+						this._ExerciseID = value.ExerciseId;
+					}
+					else
+					{
+						this._ExerciseID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISE");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_EXERCISETEXT", Storage="_EXERCISELANGUAGE", ThisKey="LanguageID", OtherKey="LanguageID", IsForeignKey=true)]
+		public EXERCISELANGUAGE EXERCISELANGUAGE
+		{
+			get
+			{
+				return this._EXERCISELANGUAGE.Entity;
+			}
+			set
+			{
+				EXERCISELANGUAGE previousValue = this._EXERCISELANGUAGE.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISELANGUAGE.Entity = null;
+						previousValue.EXERCISETEXTs.Remove(this);
+					}
+					this._EXERCISELANGUAGE.Entity = value;
+					if ((value != null))
+					{
+						value.EXERCISETEXTs.Add(this);
+						this._LanguageID = value.LanguageID;
+					}
+					else
+					{
+						this._LanguageID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISELANGUAGE");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1349,6 +1865,30 @@ namespace BestTyping.Models
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_COMPETITIONs(COMPETITION entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISETEXT = this;
+		}
+		
+		private void detach_COMPETITIONs(COMPETITION entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISETEXT = null;
+		}
+		
+		private void attach_TYPINGRESULTs(TYPINGRESULT entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISETEXT = this;
+		}
+		
+		private void detach_TYPINGRESULTs(TYPINGRESULT entity)
+		{
+			this.SendPropertyChanging();
+			entity.EXERCISETEXT = null;
 		}
 	}
 	
@@ -1386,6 +1926,12 @@ namespace BestTyping.Models
 		
 		private System.Nullable<long> _CreateDate;
 		
+		private EntitySet<TYPINGRESULTEDU> _TYPINGRESULTEDUs;
+		
+		private EntityRef<TEXTTESTEDU> _TEXTTESTEDU;
+		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -1422,6 +1968,9 @@ namespace BestTyping.Models
 		
 		public TESTEDU()
 		{
+			this._TYPINGRESULTEDUs = new EntitySet<TYPINGRESULTEDU>(new Action<TYPINGRESULTEDU>(this.attach_TYPINGRESULTEDUs), new Action<TYPINGRESULTEDU>(this.detach_TYPINGRESULTEDUs));
+			this._TEXTTESTEDU = default(EntityRef<TEXTTESTEDU>);
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -1456,6 +2005,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserCreate != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserCreateChanging(value);
 					this.SendPropertyChanging();
 					this._UserCreate = value;
@@ -1496,6 +2049,10 @@ namespace BestTyping.Models
 			{
 				if ((this._TextID != value))
 				{
+					if (this._TEXTTESTEDU.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnTextIDChanging(value);
 					this.SendPropertyChanging();
 					this._TextID = value;
@@ -1705,6 +2262,555 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TESTEDU_TYPINGRESULTEDU", Storage="_TYPINGRESULTEDUs", ThisKey="ID", OtherKey="TestId")]
+		public EntitySet<TYPINGRESULTEDU> TYPINGRESULTEDUs
+		{
+			get
+			{
+				return this._TYPINGRESULTEDUs;
+			}
+			set
+			{
+				this._TYPINGRESULTEDUs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TEXTTESTEDU_TESTEDU", Storage="_TEXTTESTEDU", ThisKey="TextID", OtherKey="ID", IsForeignKey=true)]
+		public TEXTTESTEDU TEXTTESTEDU
+		{
+			get
+			{
+				return this._TEXTTESTEDU.Entity;
+			}
+			set
+			{
+				TEXTTESTEDU previousValue = this._TEXTTESTEDU.Entity;
+				if (((previousValue != value) 
+							|| (this._TEXTTESTEDU.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._TEXTTESTEDU.Entity = null;
+						previousValue.TESTEDUs.Remove(this);
+					}
+					this._TEXTTESTEDU.Entity = value;
+					if ((value != null))
+					{
+						value.TESTEDUs.Add(this);
+						this._TextID = value.ID;
+					}
+					else
+					{
+						this._TextID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("TEXTTESTEDU");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TESTEDU", Storage="_USER", ThisKey="UserCreate", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.TESTEDUs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.TESTEDUs.Add(this);
+						this._UserCreate = value.Id;
+					}
+					else
+					{
+						this._UserCreate = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_TYPINGRESULTEDUs(TYPINGRESULTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.TESTEDU = this;
+		}
+		
+		private void detach_TYPINGRESULTEDUs(TYPINGRESULTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.TESTEDU = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TEXTPRACTICE")]
+	public partial class TEXTPRACTICE : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _ID;
+		
+		private System.Nullable<int> _UserCreate;
+		
+		private string _Text;
+		
+		private string _Title;
+		
+		private System.Nullable<int> _TextLength;
+		
+		private System.Nullable<int> _PeopleIsCompleted;
+		
+		private System.Nullable<long> _CreatedAt;
+		
+		private System.Nullable<int> _LanguageID;
+		
+		private string _JoinCode;
+		
+		private System.Nullable<bool> _IsPrivate;
+		
+		private System.Nullable<double> _Rating;
+		
+		private string _ListUserLike;
+		
+		private string _ListUserRating;
+		
+		private System.Nullable<bool> _Status;
+		
+		private EntityRef<EXERCISELANGUAGE> _EXERCISELANGUAGE;
+		
+		private EntityRef<USER> _USER;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIDChanging(int value);
+    partial void OnIDChanged();
+    partial void OnUserCreateChanging(System.Nullable<int> value);
+    partial void OnUserCreateChanged();
+    partial void OnTextChanging(string value);
+    partial void OnTextChanged();
+    partial void OnTitleChanging(string value);
+    partial void OnTitleChanged();
+    partial void OnTextLengthChanging(System.Nullable<int> value);
+    partial void OnTextLengthChanged();
+    partial void OnPeopleIsCompletedChanging(System.Nullable<int> value);
+    partial void OnPeopleIsCompletedChanged();
+    partial void OnCreatedAtChanging(System.Nullable<long> value);
+    partial void OnCreatedAtChanged();
+    partial void OnLanguageIDChanging(System.Nullable<int> value);
+    partial void OnLanguageIDChanged();
+    partial void OnJoinCodeChanging(string value);
+    partial void OnJoinCodeChanged();
+    partial void OnIsPrivateChanging(System.Nullable<bool> value);
+    partial void OnIsPrivateChanged();
+    partial void OnRatingChanging(System.Nullable<double> value);
+    partial void OnRatingChanged();
+    partial void OnListUserLikeChanging(string value);
+    partial void OnListUserLikeChanged();
+    partial void OnListUserRatingChanging(string value);
+    partial void OnListUserRatingChanged();
+    partial void OnStatusChanging(System.Nullable<bool> value);
+    partial void OnStatusChanged();
+    #endregion
+		
+		public TEXTPRACTICE()
+		{
+			this._EXERCISELANGUAGE = default(EntityRef<EXERCISELANGUAGE>);
+			this._USER = default(EntityRef<USER>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int ID
+		{
+			get
+			{
+				return this._ID;
+			}
+			set
+			{
+				if ((this._ID != value))
+				{
+					this.OnIDChanging(value);
+					this.SendPropertyChanging();
+					this._ID = value;
+					this.SendPropertyChanged("ID");
+					this.OnIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserCreate", DbType="Int")]
+		public System.Nullable<int> UserCreate
+		{
+			get
+			{
+				return this._UserCreate;
+			}
+			set
+			{
+				if ((this._UserCreate != value))
+				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnUserCreateChanging(value);
+					this.SendPropertyChanging();
+					this._UserCreate = value;
+					this.SendPropertyChanged("UserCreate");
+					this.OnUserCreateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text", DbType="NVarChar(MAX)")]
+		public string Text
+		{
+			get
+			{
+				return this._Text;
+			}
+			set
+			{
+				if ((this._Text != value))
+				{
+					this.OnTextChanging(value);
+					this.SendPropertyChanging();
+					this._Text = value;
+					this.SendPropertyChanged("Text");
+					this.OnTextChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(255)")]
+		public string Title
+		{
+			get
+			{
+				return this._Title;
+			}
+			set
+			{
+				if ((this._Title != value))
+				{
+					this.OnTitleChanging(value);
+					this.SendPropertyChanging();
+					this._Title = value;
+					this.SendPropertyChanged("Title");
+					this.OnTitleChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TextLength", DbType="Int")]
+		public System.Nullable<int> TextLength
+		{
+			get
+			{
+				return this._TextLength;
+			}
+			set
+			{
+				if ((this._TextLength != value))
+				{
+					this.OnTextLengthChanging(value);
+					this.SendPropertyChanging();
+					this._TextLength = value;
+					this.SendPropertyChanged("TextLength");
+					this.OnTextLengthChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PeopleIsCompleted", DbType="Int")]
+		public System.Nullable<int> PeopleIsCompleted
+		{
+			get
+			{
+				return this._PeopleIsCompleted;
+			}
+			set
+			{
+				if ((this._PeopleIsCompleted != value))
+				{
+					this.OnPeopleIsCompletedChanging(value);
+					this.SendPropertyChanging();
+					this._PeopleIsCompleted = value;
+					this.SendPropertyChanged("PeopleIsCompleted");
+					this.OnPeopleIsCompletedChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="BigInt")]
+		public System.Nullable<long> CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LanguageID", DbType="Int")]
+		public System.Nullable<int> LanguageID
+		{
+			get
+			{
+				return this._LanguageID;
+			}
+			set
+			{
+				if ((this._LanguageID != value))
+				{
+					if (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnLanguageIDChanging(value);
+					this.SendPropertyChanging();
+					this._LanguageID = value;
+					this.SendPropertyChanged("LanguageID");
+					this.OnLanguageIDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JoinCode", DbType="VarChar(25)")]
+		public string JoinCode
+		{
+			get
+			{
+				return this._JoinCode;
+			}
+			set
+			{
+				if ((this._JoinCode != value))
+				{
+					this.OnJoinCodeChanging(value);
+					this.SendPropertyChanging();
+					this._JoinCode = value;
+					this.SendPropertyChanged("JoinCode");
+					this.OnJoinCodeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPrivate", DbType="Bit")]
+		public System.Nullable<bool> IsPrivate
+		{
+			get
+			{
+				return this._IsPrivate;
+			}
+			set
+			{
+				if ((this._IsPrivate != value))
+				{
+					this.OnIsPrivateChanging(value);
+					this.SendPropertyChanging();
+					this._IsPrivate = value;
+					this.SendPropertyChanged("IsPrivate");
+					this.OnIsPrivateChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Rating", DbType="Float")]
+		public System.Nullable<double> Rating
+		{
+			get
+			{
+				return this._Rating;
+			}
+			set
+			{
+				if ((this._Rating != value))
+				{
+					this.OnRatingChanging(value);
+					this.SendPropertyChanging();
+					this._Rating = value;
+					this.SendPropertyChanged("Rating");
+					this.OnRatingChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ListUserLike", DbType="NVarChar(MAX)")]
+		public string ListUserLike
+		{
+			get
+			{
+				return this._ListUserLike;
+			}
+			set
+			{
+				if ((this._ListUserLike != value))
+				{
+					this.OnListUserLikeChanging(value);
+					this.SendPropertyChanging();
+					this._ListUserLike = value;
+					this.SendPropertyChanged("ListUserLike");
+					this.OnListUserLikeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ListUserRating", DbType="NVarChar(MAX)")]
+		public string ListUserRating
+		{
+			get
+			{
+				return this._ListUserRating;
+			}
+			set
+			{
+				if ((this._ListUserRating != value))
+				{
+					this.OnListUserRatingChanging(value);
+					this.SendPropertyChanging();
+					this._ListUserRating = value;
+					this.SendPropertyChanged("ListUserRating");
+					this.OnListUserRatingChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Status", DbType="Bit")]
+		public System.Nullable<bool> Status
+		{
+			get
+			{
+				return this._Status;
+			}
+			set
+			{
+				if ((this._Status != value))
+				{
+					this.OnStatusChanging(value);
+					this.SendPropertyChanging();
+					this._Status = value;
+					this.SendPropertyChanged("Status");
+					this.OnStatusChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_TEXTPRACTICE", Storage="_EXERCISELANGUAGE", ThisKey="LanguageID", OtherKey="LanguageID", IsForeignKey=true)]
+		public EXERCISELANGUAGE EXERCISELANGUAGE
+		{
+			get
+			{
+				return this._EXERCISELANGUAGE.Entity;
+			}
+			set
+			{
+				EXERCISELANGUAGE previousValue = this._EXERCISELANGUAGE.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISELANGUAGE.Entity = null;
+						previousValue.TEXTPRACTICEs.Remove(this);
+					}
+					this._EXERCISELANGUAGE.Entity = value;
+					if ((value != null))
+					{
+						value.TEXTPRACTICEs.Add(this);
+						this._LanguageID = value.LanguageID;
+					}
+					else
+					{
+						this._LanguageID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISELANGUAGE");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TEXTPRACTICE", Storage="_USER", ThisKey="UserCreate", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.TEXTPRACTICEs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.TEXTPRACTICEs.Add(this);
+						this._UserCreate = value.Id;
+					}
+					else
+					{
+						this._UserCreate = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1746,6 +2852,12 @@ namespace BestTyping.Models
 		
 		private System.Nullable<bool> _IsPrivate;
 		
+		private EntitySet<TESTEDU> _TESTEDUs;
+		
+		private EntityRef<EXERCISELANGUAGE> _EXERCISELANGUAGE;
+		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -1768,6 +2880,9 @@ namespace BestTyping.Models
 		
 		public TEXTTESTEDU()
 		{
+			this._TESTEDUs = new EntitySet<TESTEDU>(new Action<TESTEDU>(this.attach_TESTEDUs), new Action<TESTEDU>(this.detach_TESTEDUs));
+			this._EXERCISELANGUAGE = default(EntityRef<EXERCISELANGUAGE>);
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -1802,6 +2917,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserCreate != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserCreateChanging(value);
 					this.SendPropertyChanging();
 					this._UserCreate = value;
@@ -1882,6 +3001,10 @@ namespace BestTyping.Models
 			{
 				if ((this._LanguageID != value))
 				{
+					if (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnLanguageIDChanging(value);
 					this.SendPropertyChanging();
 					this._LanguageID = value;
@@ -1911,6 +3034,87 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TEXTTESTEDU_TESTEDU", Storage="_TESTEDUs", ThisKey="ID", OtherKey="TextID")]
+		public EntitySet<TESTEDU> TESTEDUs
+		{
+			get
+			{
+				return this._TESTEDUs;
+			}
+			set
+			{
+				this._TESTEDUs.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISELANGUAGE_TEXTTESTEDU", Storage="_EXERCISELANGUAGE", ThisKey="LanguageID", OtherKey="LanguageID", IsForeignKey=true)]
+		public EXERCISELANGUAGE EXERCISELANGUAGE
+		{
+			get
+			{
+				return this._EXERCISELANGUAGE.Entity;
+			}
+			set
+			{
+				EXERCISELANGUAGE previousValue = this._EXERCISELANGUAGE.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISELANGUAGE.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISELANGUAGE.Entity = null;
+						previousValue.TEXTTESTEDUs.Remove(this);
+					}
+					this._EXERCISELANGUAGE.Entity = value;
+					if ((value != null))
+					{
+						value.TEXTTESTEDUs.Add(this);
+						this._LanguageID = value.LanguageID;
+					}
+					else
+					{
+						this._LanguageID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISELANGUAGE");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TEXTTESTEDU", Storage="_USER", ThisKey="UserCreate", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.TEXTTESTEDUs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.TEXTTESTEDUs.Add(this);
+						this._UserCreate = value.Id;
+					}
+					else
+					{
+						this._UserCreate = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -1930,21 +3134,49 @@ namespace BestTyping.Models
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
+		
+		private void attach_TESTEDUs(TESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.TEXTTESTEDU = this;
+		}
+		
+		private void detach_TESTEDUs(TESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.TEXTTESTEDU = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TYPEACCOUNT")]
-	public partial class TYPEACCOUNT
+	public partial class TYPEACCOUNT : INotifyPropertyChanging, INotifyPropertyChanged
 	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
 		private int _IdTypeAccount;
 		
 		private string _NameTypeAccount;
 		
+		private EntitySet<USER> _USERs;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnIdTypeAccountChanging(int value);
+    partial void OnIdTypeAccountChanged();
+    partial void OnNameTypeAccountChanging(string value);
+    partial void OnNameTypeAccountChanged();
+    #endregion
+		
 		public TYPEACCOUNT()
 		{
+			this._USERs = new EntitySet<USER>(new Action<USER>(this.attach_USERs), new Action<USER>(this.detach_USERs));
+			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IdTypeAccount", AutoSync=AutoSync.Always, DbType="Int NOT NULL IDENTITY", IsDbGenerated=true)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IdTypeAccount", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
 		public int IdTypeAccount
 		{
 			get
@@ -1955,7 +3187,11 @@ namespace BestTyping.Models
 			{
 				if ((this._IdTypeAccount != value))
 				{
+					this.OnIdTypeAccountChanging(value);
+					this.SendPropertyChanging();
 					this._IdTypeAccount = value;
+					this.SendPropertyChanged("IdTypeAccount");
+					this.OnIdTypeAccountChanged();
 				}
 			}
 		}
@@ -1971,9 +3207,58 @@ namespace BestTyping.Models
 			{
 				if ((this._NameTypeAccount != value))
 				{
+					this.OnNameTypeAccountChanging(value);
+					this.SendPropertyChanging();
 					this._NameTypeAccount = value;
+					this.SendPropertyChanged("NameTypeAccount");
+					this.OnNameTypeAccountChanged();
 				}
 			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TYPEACCOUNT_USER", Storage="_USERs", ThisKey="IdTypeAccount", OtherKey="TypeAccount")]
+		public EntitySet<USER> USERs
+		{
+			get
+			{
+				return this._USERs;
+			}
+			set
+			{
+				this._USERs.Assign(value);
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_USERs(USER entity)
+		{
+			this.SendPropertyChanging();
+			entity.TYPEACCOUNT1 = this;
+		}
+		
+		private void detach_USERs(USER entity)
+		{
+			this.SendPropertyChanging();
+			entity.TYPEACCOUNT1 = null;
 		}
 	}
 	
@@ -2007,6 +3292,12 @@ namespace BestTyping.Models
 		
 		private System.Nullable<int> _CorrectCharacter;
 		
+		private EntityRef<CLASSROOM> _CLASSROOM;
+		
+		private EntityRef<TESTEDU> _TESTEDU;
+		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -2039,6 +3330,9 @@ namespace BestTyping.Models
 		
 		public TYPINGRESULTEDU()
 		{
+			this._CLASSROOM = default(EntityRef<CLASSROOM>);
+			this._TESTEDU = default(EntityRef<TESTEDU>);
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -2073,6 +3367,10 @@ namespace BestTyping.Models
 			{
 				if ((this._TestId != value))
 				{
+					if (this._TESTEDU.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnTestIdChanging(value);
 					this.SendPropertyChanging();
 					this._TestId = value;
@@ -2093,6 +3391,10 @@ namespace BestTyping.Models
 			{
 				if ((this._ClassRoomId != value))
 				{
+					if (this._CLASSROOM.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnClassRoomIdChanging(value);
 					this.SendPropertyChanging();
 					this._ClassRoomId = value;
@@ -2113,6 +3415,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserID != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserIDChanging(value);
 					this.SendPropertyChanging();
 					this._UserID = value;
@@ -2282,6 +3588,108 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="CLASSROOM_TYPINGRESULTEDU", Storage="_CLASSROOM", ThisKey="ClassRoomId", OtherKey="ClassRoomId", IsForeignKey=true)]
+		public CLASSROOM CLASSROOM
+		{
+			get
+			{
+				return this._CLASSROOM.Entity;
+			}
+			set
+			{
+				CLASSROOM previousValue = this._CLASSROOM.Entity;
+				if (((previousValue != value) 
+							|| (this._CLASSROOM.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._CLASSROOM.Entity = null;
+						previousValue.TYPINGRESULTEDUs.Remove(this);
+					}
+					this._CLASSROOM.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTEDUs.Add(this);
+						this._ClassRoomId = value.ClassRoomId;
+					}
+					else
+					{
+						this._ClassRoomId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("CLASSROOM");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TESTEDU_TYPINGRESULTEDU", Storage="_TESTEDU", ThisKey="TestId", OtherKey="ID", IsForeignKey=true)]
+		public TESTEDU TESTEDU
+		{
+			get
+			{
+				return this._TESTEDU.Entity;
+			}
+			set
+			{
+				TESTEDU previousValue = this._TESTEDU.Entity;
+				if (((previousValue != value) 
+							|| (this._TESTEDU.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._TESTEDU.Entity = null;
+						previousValue.TYPINGRESULTEDUs.Remove(this);
+					}
+					this._TESTEDU.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTEDUs.Add(this);
+						this._TestId = value.ID;
+					}
+					else
+					{
+						this._TestId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("TESTEDU");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TYPINGRESULTEDU", Storage="_USER", ThisKey="UserID", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.TYPINGRESULTEDUs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTEDUs.Add(this);
+						this._UserID = value.Id;
+					}
+					else
+					{
+						this._UserID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -2323,6 +3731,10 @@ namespace BestTyping.Models
 		
 		private System.Nullable<int> _Score3;
 		
+		private EntityRef<EXERCISE> _EXERCISE;
+		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -2345,6 +3757,8 @@ namespace BestTyping.Models
 		
 		public TYPINGRESULTGAME()
 		{
+			this._EXERCISE = default(EntityRef<EXERCISE>);
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -2379,6 +3793,10 @@ namespace BestTyping.Models
 			{
 				if ((this._ExerciseId != value))
 				{
+					if (this._EXERCISE.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnExerciseIdChanging(value);
 					this.SendPropertyChanging();
 					this._ExerciseId = value;
@@ -2399,6 +3817,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserID != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserIDChanging(value);
 					this.SendPropertyChanging();
 					this._UserID = value;
@@ -2488,6 +3910,74 @@ namespace BestTyping.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISE_TYPINGRESULTGAME", Storage="_EXERCISE", ThisKey="ExerciseId", OtherKey="ExerciseId", IsForeignKey=true)]
+		public EXERCISE EXERCISE
+		{
+			get
+			{
+				return this._EXERCISE.Entity;
+			}
+			set
+			{
+				EXERCISE previousValue = this._EXERCISE.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISE.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISE.Entity = null;
+						previousValue.TYPINGRESULTGAMEs.Remove(this);
+					}
+					this._EXERCISE.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTGAMEs.Add(this);
+						this._ExerciseId = value.ExerciseId;
+					}
+					else
+					{
+						this._ExerciseId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISE");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TYPINGRESULTGAME", Storage="_USER", ThisKey="UserID", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.TYPINGRESULTGAMEs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTGAMEs.Add(this);
+						this._UserID = value.Id;
+					}
+					else
+					{
+						this._UserID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
+				}
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -2537,6 +4027,10 @@ namespace BestTyping.Models
 		
 		private string _JoinCode;
 		
+		private EntityRef<EXERCISETEXT> _EXERCISETEXT;
+		
+		private EntityRef<USER> _USER;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -2567,6 +4061,8 @@ namespace BestTyping.Models
 		
 		public TYPINGRESULT()
 		{
+			this._EXERCISETEXT = default(EntityRef<EXERCISETEXT>);
+			this._USER = default(EntityRef<USER>);
 			OnCreated();
 		}
 		
@@ -2601,6 +4097,10 @@ namespace BestTyping.Models
 			{
 				if ((this._UserID != value))
 				{
+					if (this._USER.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnUserIDChanging(value);
 					this.SendPropertyChanging();
 					this._UserID = value;
@@ -2741,6 +4241,10 @@ namespace BestTyping.Models
 			{
 				if ((this._ExerciseTextID != value))
 				{
+					if (this._EXERCISETEXT.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnExerciseTextIDChanging(value);
 					this.SendPropertyChanging();
 					this._ExerciseTextID = value;
@@ -2786,6 +4290,74 @@ namespace BestTyping.Models
 					this._JoinCode = value;
 					this.SendPropertyChanged("JoinCode");
 					this.OnJoinCodeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="EXERCISETEXT_TYPINGRESULT", Storage="_EXERCISETEXT", ThisKey="ExerciseTextID", OtherKey="ExerciseTextID", IsForeignKey=true)]
+		public EXERCISETEXT EXERCISETEXT
+		{
+			get
+			{
+				return this._EXERCISETEXT.Entity;
+			}
+			set
+			{
+				EXERCISETEXT previousValue = this._EXERCISETEXT.Entity;
+				if (((previousValue != value) 
+							|| (this._EXERCISETEXT.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._EXERCISETEXT.Entity = null;
+						previousValue.TYPINGRESULTs.Remove(this);
+					}
+					this._EXERCISETEXT.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTs.Add(this);
+						this._ExerciseTextID = value.ExerciseTextID;
+					}
+					else
+					{
+						this._ExerciseTextID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("EXERCISETEXT");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TYPINGRESULT", Storage="_USER", ThisKey="UserID", OtherKey="Id", IsForeignKey=true)]
+		public USER USER
+		{
+			get
+			{
+				return this._USER.Entity;
+			}
+			set
+			{
+				USER previousValue = this._USER.Entity;
+				if (((previousValue != value) 
+							|| (this._USER.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._USER.Entity = null;
+						previousValue.TYPINGRESULTs.Remove(this);
+					}
+					this._USER.Entity = value;
+					if ((value != null))
+					{
+						value.TYPINGRESULTs.Add(this);
+						this._UserID = value.Id;
+					}
+					else
+					{
+						this._UserID = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("USER");
 				}
 			}
 		}
@@ -2845,6 +4417,28 @@ namespace BestTyping.Models
 		
 		private System.Nullable<int> _TypeAccount;
 		
+		private bool _IsDelete;
+		
+		private EntitySet<CLASSROOM> _CLASSROOMs;
+		
+		private EntitySet<USERPROGESS> _USERPROGESSes;
+		
+		private EntitySet<COMPETITION> _COMPETITIONs;
+		
+		private EntitySet<TESTEDU> _TESTEDUs;
+		
+		private EntitySet<TEXTPRACTICE> _TEXTPRACTICEs;
+		
+		private EntitySet<TEXTTESTEDU> _TEXTTESTEDUs;
+		
+		private EntitySet<TYPINGRESULTEDU> _TYPINGRESULTEDUs;
+		
+		private EntitySet<TYPINGRESULTGAME> _TYPINGRESULTGAMEs;
+		
+		private EntitySet<TYPINGRESULT> _TYPINGRESULTs;
+		
+		private EntityRef<TYPEACCOUNT> _TYPEACCOUNT1;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -2877,10 +4471,22 @@ namespace BestTyping.Models
     partial void OnCreateDateChanged();
     partial void OnTypeAccountChanging(System.Nullable<int> value);
     partial void OnTypeAccountChanged();
+    partial void OnIsDeleteChanging(bool value);
+    partial void OnIsDeleteChanged();
     #endregion
 		
 		public USER()
 		{
+			this._CLASSROOMs = new EntitySet<CLASSROOM>(new Action<CLASSROOM>(this.attach_CLASSROOMs), new Action<CLASSROOM>(this.detach_CLASSROOMs));
+			this._USERPROGESSes = new EntitySet<USERPROGESS>(new Action<USERPROGESS>(this.attach_USERPROGESSes), new Action<USERPROGESS>(this.detach_USERPROGESSes));
+			this._COMPETITIONs = new EntitySet<COMPETITION>(new Action<COMPETITION>(this.attach_COMPETITIONs), new Action<COMPETITION>(this.detach_COMPETITIONs));
+			this._TESTEDUs = new EntitySet<TESTEDU>(new Action<TESTEDU>(this.attach_TESTEDUs), new Action<TESTEDU>(this.detach_TESTEDUs));
+			this._TEXTPRACTICEs = new EntitySet<TEXTPRACTICE>(new Action<TEXTPRACTICE>(this.attach_TEXTPRACTICEs), new Action<TEXTPRACTICE>(this.detach_TEXTPRACTICEs));
+			this._TEXTTESTEDUs = new EntitySet<TEXTTESTEDU>(new Action<TEXTTESTEDU>(this.attach_TEXTTESTEDUs), new Action<TEXTTESTEDU>(this.detach_TEXTTESTEDUs));
+			this._TYPINGRESULTEDUs = new EntitySet<TYPINGRESULTEDU>(new Action<TYPINGRESULTEDU>(this.attach_TYPINGRESULTEDUs), new Action<TYPINGRESULTEDU>(this.detach_TYPINGRESULTEDUs));
+			this._TYPINGRESULTGAMEs = new EntitySet<TYPINGRESULTGAME>(new Action<TYPINGRESULTGAME>(this.attach_TYPINGRESULTGAMEs), new Action<TYPINGRESULTGAME>(this.detach_TYPINGRESULTGAMEs));
+			this._TYPINGRESULTs = new EntitySet<TYPINGRESULT>(new Action<TYPINGRESULT>(this.attach_TYPINGRESULTs), new Action<TYPINGRESULT>(this.detach_TYPINGRESULTs));
+			this._TYPEACCOUNT1 = default(EntityRef<TYPEACCOUNT>);
 			OnCreated();
 		}
 		
@@ -3155,6 +4761,10 @@ namespace BestTyping.Models
 			{
 				if ((this._TypeAccount != value))
 				{
+					if (this._TYPEACCOUNT1.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
 					this.OnTypeAccountChanging(value);
 					this.SendPropertyChanging();
 					this._TypeAccount = value;
@@ -3164,376 +4774,173 @@ namespace BestTyping.Models
 			}
 		}
 		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.TEXTPRACTICE")]
-	public partial class TEXTPRACTICE : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _ID;
-		
-		private System.Nullable<int> _UserCreate;
-		
-		private string _Text;
-		
-		private string _Title;
-		
-		private System.Nullable<int> _TextLength;
-		
-		private System.Nullable<int> _PeopleIsCompleted;
-		
-		private System.Nullable<long> _CreatedAt;
-		
-		private System.Nullable<int> _LanguageID;
-		
-		private string _JoinCode;
-		
-		private System.Nullable<bool> _IsPrivate;
-		
-		private System.Nullable<double> _Rating;
-		
-		private string _ListUserLike;
-		
-		private string _ListUserRating;
-		
-		private System.Nullable<bool> _Status;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(int value);
-    partial void OnIDChanged();
-    partial void OnUserCreateChanging(System.Nullable<int> value);
-    partial void OnUserCreateChanged();
-    partial void OnTextChanging(string value);
-    partial void OnTextChanged();
-    partial void OnTitleChanging(string value);
-    partial void OnTitleChanged();
-    partial void OnTextLengthChanging(System.Nullable<int> value);
-    partial void OnTextLengthChanged();
-    partial void OnPeopleIsCompletedChanging(System.Nullable<int> value);
-    partial void OnPeopleIsCompletedChanged();
-    partial void OnCreatedAtChanging(System.Nullable<long> value);
-    partial void OnCreatedAtChanged();
-    partial void OnLanguageIDChanging(System.Nullable<int> value);
-    partial void OnLanguageIDChanged();
-    partial void OnJoinCodeChanging(string value);
-    partial void OnJoinCodeChanged();
-    partial void OnIsPrivateChanging(System.Nullable<bool> value);
-    partial void OnIsPrivateChanged();
-    partial void OnRatingChanging(System.Nullable<double> value);
-    partial void OnRatingChanged();
-    partial void OnListUserLikeChanging(string value);
-    partial void OnListUserLikeChanged();
-    partial void OnListUserRatingChanging(string value);
-    partial void OnListUserRatingChanged();
-    partial void OnStatusChanging(System.Nullable<bool> value);
-    partial void OnStatusChanged();
-    #endregion
-		
-		public TEXTPRACTICE()
-		{
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public int ID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDelete", DbType="Bit NOT NULL")]
+		public bool IsDelete
 		{
 			get
 			{
-				return this._ID;
+				return this._IsDelete;
 			}
 			set
 			{
-				if ((this._ID != value))
+				if ((this._IsDelete != value))
 				{
-					this.OnIDChanging(value);
+					this.OnIsDeleteChanging(value);
 					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
+					this._IsDelete = value;
+					this.SendPropertyChanged("IsDelete");
+					this.OnIsDeleteChanged();
 				}
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserCreate", DbType="Int")]
-		public System.Nullable<int> UserCreate
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_CLASSROOM", Storage="_CLASSROOMs", ThisKey="Id", OtherKey="UserCreate")]
+		public EntitySet<CLASSROOM> CLASSROOMs
 		{
 			get
 			{
-				return this._UserCreate;
+				return this._CLASSROOMs;
 			}
 			set
 			{
-				if ((this._UserCreate != value))
-				{
-					this.OnUserCreateChanging(value);
-					this.SendPropertyChanging();
-					this._UserCreate = value;
-					this.SendPropertyChanged("UserCreate");
-					this.OnUserCreateChanged();
-				}
+				this._CLASSROOMs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text", DbType="NVarChar(MAX)")]
-		public string Text
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_USERPROGESS", Storage="_USERPROGESSes", ThisKey="Id", OtherKey="UserID")]
+		public EntitySet<USERPROGESS> USERPROGESSes
 		{
 			get
 			{
-				return this._Text;
+				return this._USERPROGESSes;
 			}
 			set
 			{
-				if ((this._Text != value))
-				{
-					this.OnTextChanging(value);
-					this.SendPropertyChanging();
-					this._Text = value;
-					this.SendPropertyChanged("Text");
-					this.OnTextChanged();
-				}
+				this._USERPROGESSes.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="NVarChar(255)")]
-		public string Title
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_COMPETITION", Storage="_COMPETITIONs", ThisKey="Id", OtherKey="UserCreate")]
+		public EntitySet<COMPETITION> COMPETITIONs
 		{
 			get
 			{
-				return this._Title;
+				return this._COMPETITIONs;
 			}
 			set
 			{
-				if ((this._Title != value))
-				{
-					this.OnTitleChanging(value);
-					this.SendPropertyChanging();
-					this._Title = value;
-					this.SendPropertyChanged("Title");
-					this.OnTitleChanged();
-				}
+				this._COMPETITIONs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TextLength", DbType="Int")]
-		public System.Nullable<int> TextLength
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TESTEDU", Storage="_TESTEDUs", ThisKey="Id", OtherKey="UserCreate")]
+		public EntitySet<TESTEDU> TESTEDUs
 		{
 			get
 			{
-				return this._TextLength;
+				return this._TESTEDUs;
 			}
 			set
 			{
-				if ((this._TextLength != value))
-				{
-					this.OnTextLengthChanging(value);
-					this.SendPropertyChanging();
-					this._TextLength = value;
-					this.SendPropertyChanged("TextLength");
-					this.OnTextLengthChanged();
-				}
+				this._TESTEDUs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PeopleIsCompleted", DbType="Int")]
-		public System.Nullable<int> PeopleIsCompleted
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TEXTPRACTICE", Storage="_TEXTPRACTICEs", ThisKey="Id", OtherKey="UserCreate")]
+		public EntitySet<TEXTPRACTICE> TEXTPRACTICEs
 		{
 			get
 			{
-				return this._PeopleIsCompleted;
+				return this._TEXTPRACTICEs;
 			}
 			set
 			{
-				if ((this._PeopleIsCompleted != value))
-				{
-					this.OnPeopleIsCompletedChanging(value);
-					this.SendPropertyChanging();
-					this._PeopleIsCompleted = value;
-					this.SendPropertyChanged("PeopleIsCompleted");
-					this.OnPeopleIsCompletedChanged();
-				}
+				this._TEXTPRACTICEs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="BigInt")]
-		public System.Nullable<long> CreatedAt
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TEXTTESTEDU", Storage="_TEXTTESTEDUs", ThisKey="Id", OtherKey="UserCreate")]
+		public EntitySet<TEXTTESTEDU> TEXTTESTEDUs
 		{
 			get
 			{
-				return this._CreatedAt;
+				return this._TEXTTESTEDUs;
 			}
 			set
 			{
-				if ((this._CreatedAt != value))
-				{
-					this.OnCreatedAtChanging(value);
-					this.SendPropertyChanging();
-					this._CreatedAt = value;
-					this.SendPropertyChanged("CreatedAt");
-					this.OnCreatedAtChanged();
-				}
+				this._TEXTTESTEDUs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LanguageID", DbType="Int")]
-		public System.Nullable<int> LanguageID
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TYPINGRESULTEDU", Storage="_TYPINGRESULTEDUs", ThisKey="Id", OtherKey="UserID")]
+		public EntitySet<TYPINGRESULTEDU> TYPINGRESULTEDUs
 		{
 			get
 			{
-				return this._LanguageID;
+				return this._TYPINGRESULTEDUs;
 			}
 			set
 			{
-				if ((this._LanguageID != value))
-				{
-					this.OnLanguageIDChanging(value);
-					this.SendPropertyChanging();
-					this._LanguageID = value;
-					this.SendPropertyChanged("LanguageID");
-					this.OnLanguageIDChanged();
-				}
+				this._TYPINGRESULTEDUs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JoinCode", DbType="VarChar(25)")]
-		public string JoinCode
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TYPINGRESULTGAME", Storage="_TYPINGRESULTGAMEs", ThisKey="Id", OtherKey="UserID")]
+		public EntitySet<TYPINGRESULTGAME> TYPINGRESULTGAMEs
 		{
 			get
 			{
-				return this._JoinCode;
+				return this._TYPINGRESULTGAMEs;
 			}
 			set
 			{
-				if ((this._JoinCode != value))
-				{
-					this.OnJoinCodeChanging(value);
-					this.SendPropertyChanging();
-					this._JoinCode = value;
-					this.SendPropertyChanged("JoinCode");
-					this.OnJoinCodeChanged();
-				}
+				this._TYPINGRESULTGAMEs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPrivate", DbType="Bit")]
-		public System.Nullable<bool> IsPrivate
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="USER_TYPINGRESULT", Storage="_TYPINGRESULTs", ThisKey="Id", OtherKey="UserID")]
+		public EntitySet<TYPINGRESULT> TYPINGRESULTs
 		{
 			get
 			{
-				return this._IsPrivate;
+				return this._TYPINGRESULTs;
 			}
 			set
 			{
-				if ((this._IsPrivate != value))
-				{
-					this.OnIsPrivateChanging(value);
-					this.SendPropertyChanging();
-					this._IsPrivate = value;
-					this.SendPropertyChanged("IsPrivate");
-					this.OnIsPrivateChanged();
-				}
+				this._TYPINGRESULTs.Assign(value);
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Rating", DbType="Float")]
-		public System.Nullable<double> Rating
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TYPEACCOUNT_USER", Storage="_TYPEACCOUNT1", ThisKey="TypeAccount", OtherKey="IdTypeAccount", IsForeignKey=true)]
+		public TYPEACCOUNT TYPEACCOUNT1
 		{
 			get
 			{
-				return this._Rating;
+				return this._TYPEACCOUNT1.Entity;
 			}
 			set
 			{
-				if ((this._Rating != value))
+				TYPEACCOUNT previousValue = this._TYPEACCOUNT1.Entity;
+				if (((previousValue != value) 
+							|| (this._TYPEACCOUNT1.HasLoadedOrAssignedValue == false)))
 				{
-					this.OnRatingChanging(value);
 					this.SendPropertyChanging();
-					this._Rating = value;
-					this.SendPropertyChanged("Rating");
-					this.OnRatingChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ListUserLike", DbType="NVarChar(MAX)")]
-		public string ListUserLike
-		{
-			get
-			{
-				return this._ListUserLike;
-			}
-			set
-			{
-				if ((this._ListUserLike != value))
-				{
-					this.OnListUserLikeChanging(value);
-					this.SendPropertyChanging();
-					this._ListUserLike = value;
-					this.SendPropertyChanged("ListUserLike");
-					this.OnListUserLikeChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ListUserRating", DbType="NVarChar(MAX)")]
-		public string ListUserRating
-		{
-			get
-			{
-				return this._ListUserRating;
-			}
-			set
-			{
-				if ((this._ListUserRating != value))
-				{
-					this.OnListUserRatingChanging(value);
-					this.SendPropertyChanging();
-					this._ListUserRating = value;
-					this.SendPropertyChanged("ListUserRating");
-					this.OnListUserRatingChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Status", DbType="Bit")]
-		public System.Nullable<bool> Status
-		{
-			get
-			{
-				return this._Status;
-			}
-			set
-			{
-				if ((this._Status != value))
-				{
-					this.OnStatusChanging(value);
-					this.SendPropertyChanging();
-					this._Status = value;
-					this.SendPropertyChanged("Status");
-					this.OnStatusChanged();
+					if ((previousValue != null))
+					{
+						this._TYPEACCOUNT1.Entity = null;
+						previousValue.USERs.Remove(this);
+					}
+					this._TYPEACCOUNT1.Entity = value;
+					if ((value != null))
+					{
+						value.USERs.Add(this);
+						this._TypeAccount = value.IdTypeAccount;
+					}
+					else
+					{
+						this._TypeAccount = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("TYPEACCOUNT1");
 				}
 			}
 		}
@@ -3556,6 +4963,114 @@ namespace BestTyping.Models
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_CLASSROOMs(CLASSROOM entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_CLASSROOMs(CLASSROOM entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_USERPROGESSes(USERPROGESS entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_USERPROGESSes(USERPROGESS entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_COMPETITIONs(COMPETITION entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_COMPETITIONs(COMPETITION entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_TESTEDUs(TESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_TESTEDUs(TESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_TEXTPRACTICEs(TEXTPRACTICE entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_TEXTPRACTICEs(TEXTPRACTICE entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_TEXTTESTEDUs(TEXTTESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_TEXTTESTEDUs(TEXTTESTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_TYPINGRESULTEDUs(TYPINGRESULTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_TYPINGRESULTEDUs(TYPINGRESULTEDU entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_TYPINGRESULTGAMEs(TYPINGRESULTGAME entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_TYPINGRESULTGAMEs(TYPINGRESULTGAME entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
+		}
+		
+		private void attach_TYPINGRESULTs(TYPINGRESULT entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = this;
+		}
+		
+		private void detach_TYPINGRESULTs(TYPINGRESULT entity)
+		{
+			this.SendPropertyChanging();
+			entity.USER = null;
 		}
 	}
 }

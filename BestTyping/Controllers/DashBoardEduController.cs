@@ -17,7 +17,7 @@ namespace BestTyping.Controllers
     public class DashBoardEduController : Controller
     {
         private static readonly HttpClient _client = new HttpClient();
-        private const string GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+        private const string GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
         DataBestTypingDataContext db = new DataBestTypingDataContext();
         public static string ConvertTimestampToDate(long timestamp)
         {
@@ -1052,7 +1052,7 @@ namespace BestTyping.Controllers
                 var ask = $"Viết một 1 đoạn văn ngắn về chủ đề \"{content}\" bằng tiếng \"{language}\"";
                 var request = new ChatRequest
                 {
-                    Model = "gemini-1.5-flash",
+                    Model = "gemini-2.5-flash",
                     MaxTokens = 2048,
                     Messages = new[]
                 {

@@ -39,7 +39,7 @@
                                                         <td>Người dùng</td>
                                                         <td>
                                                             <div class="switch-content">
-                                                                <input type="checkbox" id="checkbox-@item.Id" @(item.IsEnable == true ? "" : "checked" ) onchange="lockAccount(@item.Id)">
+                                                                <input type="checkbox" id="checkbox-@item.Id" @(item.IsDelete == true ? "checked" : "" ) onchange="lockAccount(@item.Id)">
                                                                 <label class="switch" for="checkbox-@item.Id">
                                                                     <span class="slider"></span>
                                                                 </label>

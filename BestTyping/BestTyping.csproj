@@ -246,11 +246,6 @@
     <Content Include="Areas\Admin\Views\Shared\_SidebarAdmin.cshtml" />
     <Content Include="Areas\Admin\Views\ManageAccount\Index.cshtml" />
     <Content Include="Areas\Admin\Views\ExerciseTextSystem\Index.cshtml" />
-    <Content Include="Models\DataBestTyping.dbml">
-      <Generator>MSLinqToSQLGenerator</Generator>
-      <LastGenOutput>DataBestTyping.designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </Content>
     <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextBasic.cshtml" />
     <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextAdvanced.cshtml" />
     <Content Include="Areas\Admin\Views\ExerciseTextSystem\TextCompetition.cshtml" />
@@ -260,6 +255,11 @@
     <Content Include="Areas\Admin\Views\TextPracticeUser\Index.cshtml" />
     <Content Include="Areas\Admin\Views\ManageAccount\AddAccount.cshtml" />
     <Content Include="Areas\Admin\Views\ManageAccount\EditAccount.cshtml" />
+    <Content Include="Models\DataBestTyping.dbml">
+      <Generator>MSLinqToSQLGenerator</Generator>
+      <LastGenOutput>DataBestTyping.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
     <None Include="Models\DataBestTyping.dbml.layout">
       <DependentUpon>DataBestTyping.dbml</DependentUpon>
     </None>

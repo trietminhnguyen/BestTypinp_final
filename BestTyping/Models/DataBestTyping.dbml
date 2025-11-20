@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Database Name="DbBestTyping" Class="DataBestTypingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="BestTypingDB" Class="DataBestTypingDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Table Name="dbo.CLASSROOM" Member="CLASSROOMs">
     <Type Name="CLASSROOM">
       <Column Name="ClassRoomId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -12,6 +12,8 @@
       <Column Name="ListUserJoin" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="CreateDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
       <Column Name="ListUserRequest" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Association Name="CLASSROOM_TYPINGRESULTEDU" Member="TYPINGRESULTEDUs" ThisKey="ClassRoomId" OtherKey="ClassRoomId" Type="TYPINGRESULTEDU" />
+      <Association Name="USER_CLASSROOM" Member="USER" ThisKey="UserCreate" OtherKey="Id" Type="USER" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.USERPROGESS" Member="USERPROGESSes">
@@ -22,6 +24,7 @@
       <Column Name="SoBaiKiemTra" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="CuocThiThamGia" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="WPMTotNhat" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="USER_USERPROGESS" Member="USER" ThisKey="UserID" OtherKey="Id" Type="USER" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.COMPETITION" Member="COMPETITIONs">
@@ -36,6 +39,9 @@
       <Column Name="IsPrivate" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
       <Column Name="UserCreate" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="isOpen" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="EXERCISELANGUAGE_COMPETITION" Member="EXERCISELANGUAGE" ThisKey="LanguageId" OtherKey="LanguageID" Type="EXERCISELANGUAGE" IsForeignKey="true" />
+      <Association Name="EXERCISETEXT_COMPETITION" Member="EXERCISETEXT" ThisKey="ExerciseTextID" OtherKey="ExerciseTextID" Type="EXERCISETEXT" IsForeignKey="true" />
+      <Association Name="USER_COMPETITION" Member="USER" ThisKey="UserCreate" OtherKey="Id" Type="USER" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.EXERCISE" Member="EXERCISEs">
@@ -43,6 +49,8 @@
       <Column Name="ExerciseId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="Title" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
       <Column Name="Description" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="EXERCISE_EXERCISETEXT" Member="EXERCISETEXTs" ThisKey="ExerciseId" OtherKey="ExerciseID" Type="EXERCISETEXT" />
+      <Association Name="EXERCISE_TYPINGRESULTGAME" Member="TYPINGRESULTGAMEs" ThisKey="ExerciseId" OtherKey="ExerciseId" Type="TYPINGRESULTGAME" />
     </Type>
   </Table>
   <Table Name="dbo.EXERCISELANGUAGE" Member="EXERCISELANGUAGEs">
@@ -50,6 +58,10 @@
       <Column Name="LanguageID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="LanguageName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
       <Column Name="LanguageAvatar" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="EXERCISELANGUAGE_COMPETITION" Member="COMPETITIONs" ThisKey="LanguageID" OtherKey="LanguageId" Type="COMPETITION" />
+      <Association Name="EXERCISELANGUAGE_EXERCISETEXT" Member="EXERCISETEXTs" ThisKey="LanguageID" OtherKey="LanguageID" Type="EXERCISETEXT" />
+      <Association Name="EXERCISELANGUAGE_TEXTPRACTICE" Member="TEXTPRACTICEs" ThisKey="LanguageID" OtherKey="LanguageID" Type="TEXTPRACTICE" />
+      <Association Name="EXERCISELANGUAGE_TEXTTESTEDU" Member="TEXTTESTEDUs" ThisKey="LanguageID" OtherKey="LanguageID" Type="TEXTTESTEDU" />
     </Type>
   </Table>
   <Table Name="dbo.EXERCISETEXT" Member="EXERCISETEXTs">
@@ -59,6 +71,10 @@
       <Column Name="Text" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="LanguageID" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="EXERCISETEXT_COMPETITION" Member="COMPETITIONs" ThisKey="ExerciseTextID" OtherKey="ExerciseTextID" Type="COMPETITION" />
+      <Association Name="EXERCISETEXT_TYPINGRESULT" Member="TYPINGRESULTs" ThisKey="ExerciseTextID" OtherKey="ExerciseTextID" Type="TYPINGRESULT" />
+      <Association Name="EXERCISE_EXERCISETEXT" Member="EXERCISE" ThisKey="ExerciseID" OtherKey="ExerciseId" Type="EXERCISE" IsForeignKey="true" />
+      <Association Name="EXERCISELANGUAGE_EXERCISETEXT" Member="EXERCISELANGUAGE" ThisKey="LanguageID" OtherKey="LanguageID" Type="EXERCISELANGUAGE" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.TESTEDU" Member="TESTEDUs">
@@ -77,83 +93,9 @@
       <Column Name="MaxAttempts" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
       <Column Name="CreateDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TEXTTESTEDU" Member="TEXTTESTEDUs">
-    <Type Name="TEXTTESTEDU">
-      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="UserCreate" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Text" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Title" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
-      <Column Name="CreateDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="LanguageID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="IsPrivate" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TYPEACCOUNT" Member="TYPEACCOUNTs">
-    <Type Name="TYPEACCOUNT">
-      <Column Name="IdTypeAccount" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="NameTypeAccount" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TYPINGRESULTEDU" Member="TYPINGRESULTEDUs">
-    <Type Name="TYPINGRESULTEDU">
-      <Column Name="ResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="TestId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="ClassRoomId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Accuracy" Type="System.Double" DbType="Float" CanBeNull="true" />
-      <Column Name="WPM" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Mistakes" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CorrectWords" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="KeyStrokes" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Timestamp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="WrongCharacter" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CorrectCharacter" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TYPINGRESULTGAME" Member="TYPINGRESULTGAMEs">
-    <Type Name="TYPINGRESULTGAME">
-      <Column Name="ResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="ExerciseId" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Score" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Score2" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Timestamp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Score3" Type="System.Int32" DbType="Int" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.TYPINGRESULTS" Member="TYPINGRESULTs">
-    <Type Name="TYPINGRESULT">
-      <Column Name="ResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Accuracy" Type="System.Double" DbType="Float" CanBeNull="true" />
-      <Column Name="WPM" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Mistakes" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="CorrectWords" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="TotalWords" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="Timestamp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="ExerciseTextID" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="KeyStrokes" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="JoinCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.[USER]" Member="USERs">
-    <Type Name="USER">
-      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="HoTen" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="TaiKhoan" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="MatKhau" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
-      <Column Name="Email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="Avatar" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
-      <Column Name="DiaChi" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
-      <Column Name="DienThoai" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="XacMinh" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
-      <Column Name="LinkVerification" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
-      <Column Name="IsEnable" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="GioiThieu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="CreateDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="TypeAccount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="TESTEDU_TYPINGRESULTEDU" Member="TYPINGRESULTEDUs" ThisKey="ID" OtherKey="TestId" Type="TYPINGRESULTEDU" />
+      <Association Name="TEXTTESTEDU_TESTEDU" Member="TEXTTESTEDU" ThisKey="TextID" OtherKey="ID" Type="TEXTTESTEDU" IsForeignKey="true" />
+      <Association Name="USER_TESTEDU" Member="USER" ThisKey="UserCreate" OtherKey="Id" Type="USER" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.TEXTPRACTICE" Member="TEXTPRACTICEs">
@@ -172,6 +114,107 @@
       <Column Name="ListUserLike" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="ListUserRating" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
       <Column Name="Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="EXERCISELANGUAGE_TEXTPRACTICE" Member="EXERCISELANGUAGE" ThisKey="LanguageID" OtherKey="LanguageID" Type="EXERCISELANGUAGE" IsForeignKey="true" />
+      <Association Name="USER_TEXTPRACTICE" Member="USER" ThisKey="UserCreate" OtherKey="Id" Type="USER" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TEXTTESTEDU" Member="TEXTTESTEDUs">
+    <Type Name="TEXTTESTEDU">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserCreate" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Text" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="LanguageID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsPrivate" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="TEXTTESTEDU_TESTEDU" Member="TESTEDUs" ThisKey="ID" OtherKey="TextID" Type="TESTEDU" />
+      <Association Name="EXERCISELANGUAGE_TEXTTESTEDU" Member="EXERCISELANGUAGE" ThisKey="LanguageID" OtherKey="LanguageID" Type="EXERCISELANGUAGE" IsForeignKey="true" />
+      <Association Name="USER_TEXTTESTEDU" Member="USER" ThisKey="UserCreate" OtherKey="Id" Type="USER" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TYPEACCOUNT" Member="TYPEACCOUNTs">
+    <Type Name="TYPEACCOUNT">
+      <Column Name="IdTypeAccount" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NameTypeAccount" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Association Name="TYPEACCOUNT_USER" Member="USERs" ThisKey="IdTypeAccount" OtherKey="TypeAccount" Type="USER" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TYPINGRESULTEDU" Member="TYPINGRESULTEDUs">
+    <Type Name="TYPINGRESULTEDU">
+      <Column Name="ResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TestId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ClassRoomId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Accuracy" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="WPM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Mistakes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CorrectWords" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="KeyStrokes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Timestamp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WrongCharacter" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CorrectCharacter" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="CLASSROOM_TYPINGRESULTEDU" Member="CLASSROOM" ThisKey="ClassRoomId" OtherKey="ClassRoomId" Type="CLASSROOM" IsForeignKey="true" />
+      <Association Name="TESTEDU_TYPINGRESULTEDU" Member="TESTEDU" ThisKey="TestId" OtherKey="ID" Type="TESTEDU" IsForeignKey="true" />
+      <Association Name="USER_TYPINGRESULTEDU" Member="USER" ThisKey="UserID" OtherKey="Id" Type="USER" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TYPINGRESULTGAME" Member="TYPINGRESULTGAMEs">
+    <Type Name="TYPINGRESULTGAME">
+      <Column Name="ResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ExerciseId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Score" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Score2" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Timestamp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Score3" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="EXERCISE_TYPINGRESULTGAME" Member="EXERCISE" ThisKey="ExerciseId" OtherKey="ExerciseId" Type="EXERCISE" IsForeignKey="true" />
+      <Association Name="USER_TYPINGRESULTGAME" Member="USER" ThisKey="UserID" OtherKey="Id" Type="USER" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TYPINGRESULTS" Member="TYPINGRESULTs">
+    <Type Name="TYPINGRESULT">
+      <Column Name="ResultId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Accuracy" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="WPM" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Mistakes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CorrectWords" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TotalWords" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Timestamp" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ExerciseTextID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="KeyStrokes" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="JoinCode" Type="System.String" DbType="VarChar(25)" CanBeNull="true" />
+      <Association Name="EXERCISETEXT_TYPINGRESULT" Member="EXERCISETEXT" ThisKey="ExerciseTextID" OtherKey="ExerciseTextID" Type="EXERCISETEXT" IsForeignKey="true" />
+      <Association Name="USER_TYPINGRESULT" Member="USER" ThisKey="UserID" OtherKey="Id" Type="USER" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.[USER]" Member="USERs">
+    <Type Name="USER">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="HoTen" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="TaiKhoan" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MatKhau" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Avatar" Type="System.String" DbType="NText" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="DiaChi" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="DienThoai" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="XacMinh" Type="System.String" DbType="VarChar(6)" CanBeNull="true" />
+      <Column Name="LinkVerification" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="IsEnable" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="GioiThieu" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CreateDate" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TypeAccount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsDelete" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="USER_CLASSROOM" Member="CLASSROOMs" ThisKey="Id" OtherKey="UserCreate" Type="CLASSROOM" />
+      <Association Name="USER_USERPROGESS" Member="USERPROGESSes" ThisKey="Id" OtherKey="UserID" Type="USERPROGESS" />
+      <Association Name="USER_COMPETITION" Member="COMPETITIONs" ThisKey="Id" OtherKey="UserCreate" Type="COMPETITION" />
+      <Association Name="USER_TESTEDU" Member="TESTEDUs" ThisKey="Id" OtherKey="UserCreate" Type="TESTEDU" />
+      <Association Name="USER_TEXTPRACTICE" Member="TEXTPRACTICEs" ThisKey="Id" OtherKey="UserCreate" Type="TEXTPRACTICE" />
+      <Association Name="USER_TEXTTESTEDU" Member="TEXTTESTEDUs" ThisKey="Id" OtherKey="UserCreate" Type="TEXTTESTEDU" />
+      <Association Name="USER_TYPINGRESULTEDU" Member="TYPINGRESULTEDUs" ThisKey="Id" OtherKey="UserID" Type="TYPINGRESULTEDU" />
+      <Association Name="USER_TYPINGRESULTGAME" Member="TYPINGRESULTGAMEs" ThisKey="Id" OtherKey="UserID" Type="TYPINGRESULTGAME" />
+      <Association Name="USER_TYPINGRESULT" Member="TYPINGRESULTs" ThisKey="Id" OtherKey="UserID" Type="TYPINGRESULT" />
+      <Association Name="TYPEACCOUNT_USER" Member="TYPEACCOUNT1" ThisKey="TypeAccount" OtherKey="IdTypeAccount" Type="TYPEACCOUNT" IsForeignKey="true" />
     </Type>
   </Table>
 </Database>

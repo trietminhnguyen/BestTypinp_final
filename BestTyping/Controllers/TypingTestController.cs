@@ -95,6 +95,36 @@ namespace BestTyping.Controllers
 
             db.TYPINGRESULTs.InsertOnSubmit(typingresult);
         }
+        //[HttpPost]
+        //public JsonResult HandleShowUserProgess()
+        //{
+        //    try
+        //    {
+        //        USER getUser = (USER)Session["User"];
+
+        //        if (getUser == null)
+        //        {
+        //            return Json(new { code = 500, msg = "Người dùng không hợp lệ" });
+        //        }
+        //        else
+        //        {
+        //            var getProgess = db.USERPROGESSes.FirstOrDefault(u => u.UserID == getUser.Id);      
+        //            if(getProgess != null)
+        //            {
+        //                return Json(new { code = 200, data = getProgess, msg = "Lưu thành công" });
+        //            }
+        //            else
+        //            {
+        //                return Json(new { code = 400, data = getProgess, msg = "chưa có userprogess" });
+        //            }
+
+        //        }            
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return Json(new { code = 500, msg = ex.Message });
+        //    }
+        //}
         [HttpPost]
         public JsonResult HandleShowUserProgess()
         {
@@ -106,26 +136,29 @@ namespace BestTyping.Controllers
                 {
                     return Json(new { code = 500, msg = "Người dùng không hợp lệ" });
                 }
-                else
+
+                var getProgess = db.USERPROGESSes.FirstOrDefault(u => u.UserID == getUser.Id);
+
+                if (getProgess == null)
                 {
-                    var getProgess = db.USERPROGESSes.FirstOrDefault(u => u.UserID == getUser.Id);      
-                    if(getProgess != null)
-                    {
-                        return Json(new { code = 200, data = getProgess, msg = "Lưu thành công" });
-                    }
-                    else
-                    {
-                        return Json(new { code = 400, data = getProgess, msg = "chưa có userprogess" });
-                    }
-                    
-                }            
+                    return Json(new { code = 400, msg = "chưa có userprogess" });
+                }
+
+                dynamic data = new
+                {
+                    WPMTotNhat = getProgess.WPMTotNhat,
+                    SoTuDaGo = getProgess.SoTuDaGo,
+                    SoBaiKiemTra = getProgess.SoBaiKiemTra,
+                    CuocThiThamGia = getProgess.CuocThiThamGia
+                };
+
+                return Json(new { code = 200, data = data, msg = "Lưu thành công" });
             }
             catch (Exception ex)
             {
                 return Json(new { code = 500, msg = ex.Message });
             }
         }
-
         [HttpPost]
         public JsonResult GetExerciseText(int exerciseid,string language)
         {

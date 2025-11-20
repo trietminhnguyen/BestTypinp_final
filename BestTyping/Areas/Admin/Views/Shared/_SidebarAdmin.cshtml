@@ -43,7 +43,7 @@
                 <li class="nav-item @(requestUrl.Contains("/Admin/ExerciseTextSystem") ? "active submenu" : "")">
                     <a data-bs-toggle="collapse" href="#text">
                         <i class="fas fa-th-list"></i>
-                        <p>QL văn bản hệ thống</p>
+                        <p>Quản lý văn bản hệ thống</p>
                         <span class="caret"></span>
                     </a>
                     <div class="collapse @(requestUrl.Contains("/Admin/ExerciseTextSystem") ? "show" : "")" id="text">
@@ -79,7 +79,7 @@
                 <li class="nav-item @(requestUrl.Equals("/Admin/TextPracticeUser") ? "active" : "")">
                     <a href="@Url.Action("Index","TextPracticeUser")">
                         <i class="fas fa-pen-square"></i>
-                        <p>QL văn bản người dùng</p>
+                        <p>Quản lý văn bản người dùng</p>
                     </a>
                 </li>
                 @*<li class="nav-item">
